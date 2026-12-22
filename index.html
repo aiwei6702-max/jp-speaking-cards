@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>日文口說變形字卡｜Stage 1 日常生存</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --card-sub: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-text: #ffffff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --card-sub: #0f172a;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #24324d;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --primary-text: #ffffff;
+        --success: #4ade80;
+        --success-bg: rgba(34, 197, 94, 0.16);
+        --warning: #fbbf24;
+        --warning-bg: rgba(245, 158, 11, 0.16);
+        --error: #f87171;
+        --error-bg: rgba(239, 68, 68, 0.16);
+        --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", "Microsoft JhengHei", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+    .subtitle { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover:not(:disabled) { border-color: var(--primary); }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-pill { border-radius: 999px; padding: 10px 18px; font-size: 0.85rem; }
+    .btn-hard { color: var(--error); }
+    .btn-hard:hover { border-color: var(--error); background: var(--error-bg); }
+    .btn-easy { color: var(--success); }
+    .btn-easy:hover { border-color: var(--success); background: var(--success-bg); }
+    .stage-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-top: 12px;
+      padding-bottom: 2px;
+      white-space: nowrap;
+    }
+    .stage-tab { border-radius: 12px; padding: 6px 12px; font-size: 0.75rem; }
+    .stage-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .stat-label { font-size: 0.72rem; color: var(--muted); }
+    .stat-value { font-size: 1.05rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .banner {
+      display: none;
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .banner.show { display: block; }
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+    }
+    .badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.72rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge-weak { background: var(--error-bg); color: var(--error); border-color: transparent; }
+    .badge-mid { background: var(--warning-bg); color: var(--warning); border-color: transparent; }
+    .badge-good { background: var(--success-bg); color: var(--success); border-color: transparent; }
+    .prompt-area {
+      text-align: center;
+      padding: 16px 6px 10px;
+    }
+    .prompt-tag {
+      display: inline-block;
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+    .prompt-tag strong { color: var(--primary); }
+    .prompt-meaning {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin: 4px 0 10px;
+      letter-spacing: -0.02em;
+    }
+    .base-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .base-word { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+    ruby { ruby-align: center; }
+    rt { font-size: 0.55em; color: var(--muted); font-weight: 500; }
+    .hide-furigana rt { visibility: hidden; }
+    .speech-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .mic-wrap { position: relative; display: inline-flex; }
+    .mic-ring {
+      display: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: var(--primary);
+      animation: pulse 1.3s ease-out infinite;
+    }
+    .mic-ring.active { display: block; }
+    @keyframes pulse {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.28); opacity: 0; }
+    }
+    .mic-btn {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 22px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      border-radius: 999px;
+    }
+    .speech-status { font-size: 0.78rem; color: var(--muted); text-align: center; }
+    .result-box {
+      display: none;
+      width: 100%;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .result-box.show { display: block; }
+    .result-box.ok { border-color: var(--success); background: var(--success-bg); }
+    .result-box.ng { border-color: var(--error); background: var(--error-bg); }
+    .result-heard { font-size: 0.88rem; font-weight: 700; }
+    .result-verdict { font-size: 0.78rem; font-weight: 700; margin-top: 3px; }
+    .result-box.ok .result-verdict { color: var(--success); }
+    .result-box.ng .result-verdict { color: var(--error); }
+    .answer-panel {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-direction: column;
+      gap: 12px;
+    }
+    .answer-panel.show { display: flex; }
+    .answer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .answer-jp { font-size: 1.6rem; font-weight: 800; }
+    .mora {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .example-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .example-jp { font-size: 1rem; font-weight: 700; line-height: 1.9; }
+    .example-zh { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .conj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .conj-grid { grid-template-columns: 1fr; }
+    }
+    .conj-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--card-sub);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .conj-btn.current {
+      border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.1);
+    }
+    .conj-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .conj-jp { font-size: 1.05rem; font-weight: 800; margin-top: 2px; }
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .modal-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .modal-body { padding: 14px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .vocab-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      font-size: 0.85rem;
+    }
+    .vocab-item strong { font-size: 1rem; margin-right: 6px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="panel">
+      <div class="header-top">
+        <div>
+          <h1>日文口說變形字卡</h1>
+          <p class="subtitle">聽得懂、講得出、直接練日常高頻變形（支援 Chrome 麥克風）</p>
+        </div>
+        <div class="btn-row">
+          <button id="toggle-furigana" type="button">假名注音：開</button>
+          <button id="toggle-speed" type="button">語速：自然 1.0x</button>
+          <button id="toggle-vocab-modal" type="button">字庫機率表</button>
+        </div>
+      </div>
+      <div class="stage-tabs">
+        <button type="button" class="stage-tab active">Stage 1 日常生存</button>
+        <button type="button" class="stage-tab" disabled>Stage 2 口語縮約（即將推出）</button>
+        <button type="button" class="stage-tab" disabled>Stage 3 人際邀約</button>
+        <button type="button" class="stage-tab" disabled>Stage 4 被動使役</button>
+        <button type="button" class="stage-tab" disabled>Stage 5 日本大學生</button>
+      </div>
+    </header>
+
+    <div id="env-banner" class="banner"></div>
+
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-label">本輪練習</div>
+        <div id="stat-count" class="stat-value">0 題</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">念對率</div>
+        <div id="stat-acc" class="stat-value">--</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">待加強單字</div>
+        <div id="stat-weak" class="stat-value">15 個</div>
+      </div>
+    </section>
+
+    <main class="panel">
+      <div class="card-meta">
+        <div class="badges">
+          <span id="card-pos" class="badge">一段動詞</span>
+          <span id="card-familiarity" class="badge badge-mid">練習中</span>
+        </div>
+        <div class="tabular" style="color: var(--muted);">
+          出現權重：<strong id="card-prob" style="color: var(--text);">--%</strong>
+        </div>
+      </div>
+
+      <div class="prompt-area">
+        <div class="prompt-tag">
+          請念出：<strong id="target-form-label">て形（請求/進行）</strong>
+        </div>
+        <div id="prompt-meaning" class="prompt-meaning">正在吃 / 請吃</div>
+        <div class="base-row">
+          <span>原形：<span id="base-word" class="base-word"></span> <span id="base-zh"></span></span>
+          <button id="speak-base" type="button">🔊 聽原形</button>
+        </div>
+      </div>
+
+      <div class="speech-box">
+        <div class="btn-row" style="justify-content:center;">
+          <div class="mic-wrap">
+            <div id="mic-ring" class="mic-ring"></div>
+            <button id="mic-btn" type="button" class="btn-primary mic-btn">
+              <span id="mic-icon">🎙️</span>
+              <span id="mic-label">點擊開始念</span>
+            </button>
+          </div>
+          <button id="speak-target" type="button" class="btn-pill">🔊 先聽示範發音</button>
+          <button id="reveal-btn" type="button" class="btn-pill">👀 看答案與變形</button>
+        </div>
+        <div id="speech-status" class="speech-status">點擊麥克風後直接念出日文（建議使用 Chrome / Edge）</div>
+        <div id="speech-result-box" class="result-box">
+          <div id="speech-heard" class="result-heard"></div>
+          <div id="speech-verdict" class="result-verdict"></div>
+        </div>
+      </div>
+
+      <section id="answer-panel" class="answer-panel">
+        <div class="answer-head">
+          <div>
+            <div style="font-size:0.74rem;color:var(--muted);">目標口說答案</div>
+            <div>
+              <span id="answer-jp" class="answer-jp"></span>
+              <span id="answer-mora" class="mora"></span>
+            </div>
+          </div>
+          <button id="speak-answer" type="button">🔊 再聽一次</button>
+        </div>
+
+        <div class="example-box">
+          <div>
+            <div style="font-size:0.72rem;color:var(--muted);">日常例句</div>
+            <div id="example-jp" class="example-jp"></div>
+            <div id="example-zh" class="example-zh"></div>
+          </div>
+          <button id="speak-example" type="button">🔊 例句</button>
+        </div>
+
+        <div>
+          <div style="font-size:0.75rem;color:var(--muted);font-weight:700;margin-bottom:6px;">
+            這個單字的 Stage 1 必備變形（點擊可聽發音）
+          </div>
+          <div id="conjugation-grid" class="conj-grid"></div>
+        </div>
+      </section>
+
+      <div class="footer-bar">
+        <div class="btn-row">
+          <button id="rate-hard" type="button" class="btn-hard">😵 不熟（提高出現率）</button>
+          <button id="rate-easy" type="button" class="btn-easy">😎 超熟（降低出現率）</button>
+        </div>
+        <button id="next-btn" type="button" class="btn-primary" style="padding:9px 18px;">下一題 →</button>
+      </div>
+    </main>
+  </div>
+
+  <div id="vocab-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div style="font-size:0.95rem;font-weight:800;">Stage 1 字庫與出現機率</div>
+          <div style="font-size:0.74rem;color:var(--muted);">權重越高代表越不熟，抽中機率越高（存在瀏覽器中）</div>
+        </div>
+        <div class="btn-row">
+          <button id="reset-weights" type="button" class="btn-hard">重置權重</button>
+          <button id="close-vocab-modal" type="button">關閉</button>
+        </div>
+      </div>
+      <div id="vocab-list" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    const STAGE1_VERBS = [
+      {
+        id: 'taberu', pos: '一段動詞',
+        baseRuby: '<ruby>食<rt>た</rt></ruby>べる', baseKana: 'たべる', basePlain: '食べる', zh: '吃',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '吃（禮貌說法）', ruby: '<ruby>食<rt>た</rt></ruby>べます', kana: 'たべます', plain: '食べます', mora: 'た・べ・ま・す' },
+          te:   { label: 'て形（請求/進行）', meaning: '請吃 / 正在吃', ruby: '<ruby>食<rt>た</rt></ruby>べて', kana: 'たべて', plain: '食べて', mora: 'た・べ・て' },
+          ta:   { label: 'た形（過去）', meaning: '吃過了 / 吃了', ruby: '<ruby>食<rt>た</rt></ruby>べた', kana: 'たべた', plain: '食べた', mora: 'た・べ・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不吃', ruby: '<ruby>食<rt>た</rt></ruby>べない', kana: 'たべない', plain: '食べない', mora: 'た・べ・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想吃', ruby: '<ruby>食<rt>た</rt></ruby>べたい', kana: 'たべたい', plain: '食べたい', mora: 'た・べ・た・い' }
+        },
+        exampleRuby: 'もうお<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べた？',
+        examplePlain: 'もうお昼ご飯を食べた？',
+        exampleZh: '你已經吃過午餐了嗎？'
+      },
+      {
+        id: 'nomu', pos: '五段動詞',
+        baseRuby: '<ruby>飲<rt>の</rt></ruby>む', baseKana: 'のむ', basePlain: '飲む', zh: '喝',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '喝（禮貌說法）', ruby: '<ruby>飲<rt>の</rt></ruby>みます', kana: 'のみます', plain: '飲みます', mora: 'の・み・ま・す' },
+          te:   { label: 'て形（請求/進行）', meaning: '請喝 / 正在喝', ruby: '<ruby>飲<rt>の</rt></ruby>んで', kana: 'のんで', plain: '飲んで', mora: 'の・ん・で' },
+          ta:   { label: 'た形（過去）', meaning: '喝了', ruby: '<ruby>飲<rt>の</rt></ruby>んだ', kana: 'のんだ', plain: '飲んだ', mora: 'の・ん・だ' },
+          nai:  { label: 'ない形（否定）', meaning: '不喝', ruby: '<ruby>飲<rt>の</rt></ruby>まない', kana: 'のまない', plain: '飲まない', mora: 'の・ま・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想喝', ruby: '<ruby>飲<rt>の</rt></ruby>みたい', kana: 'のみたい', plain: '飲みたい', mora: 'の・み・た・い' }
+        },
+        exampleRuby: '<ruby>冷<rt>つめ</rt></ruby>たいコーヒーが<ruby>飲<rt>の</rt></ruby>みたい。',
+        examplePlain: '冷たいコーヒーが飲みたい。',
+        exampleZh: '我想喝冰咖啡。'
+      },
+      {
+        id: 'iku', pos: '五段動詞（例外）',
+        baseRuby: '<ruby>行<rt>い</rt></ruby>く', baseKana: 'いく', basePlain: '行く', zh: '去',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '去（禮貌說法）', ruby: '<ruby>行<rt>い</rt></ruby>きます', kana: 'いきます', plain: '行きます', mora: 'い・き・ま・す' },
+          te:   { label: 'て形（連接/去…）', meaning: '去… / 去了之後', ruby: '<ruby>行<rt>い</rt></ruby>って', kana: 'いって', plain: '行って', mora: 'い・っ・て' },
+          ta:   { label: 'た形（過去）', meaning: '去了', ruby: '<ruby>行<rt>い</rt></ruby>った', kana: 'いった', plain: '行った', mora: 'い・っ・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不去', ruby: '<ruby>行<rt>い</rt></ruby>かない', kana: 'いかない', plain: '行かない', mora: 'い・か・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想去', ruby: '<ruby>行<rt>い</rt></ruby>きたい', kana: 'いきたい', plain: '行きたい', mora: 'い・き・た・い' }
+        },
+        exampleRuby: '<ruby>明日<rt>あした</rt></ruby>スーパーに<ruby>行<rt>い</rt></ruby>きます。',
+        examplePlain: '明日スーパーに行きます。',
+        exampleZh: '明天要去超市。'
+      },
+      {
+        id: 'kuru', pos: 'カ變動詞',
+        baseRuby: '<ruby>来<rt>く</rt></ruby>る', baseKana: 'くる', basePlain: '来る', zh: '來',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '來（禮貌說法）', ruby: '<ruby>来<rt>き</rt></ruby>ます', kana: 'きます', plain: '来ます', mora: 'き・ま・す' },
+          te:   { label: 'て形（請求）', meaning: '過來 / 請來', ruby: '<ruby>来<rt>き</rt></ruby>て', kana: 'きて', plain: '来て', mora: 'き・て' },
+          ta:   { label: 'た形（過去）', meaning: '來了', ruby: '<ruby>来<rt>き</rt></ruby>た', kana: 'きた', plain: '来た', mora: 'き・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不來', ruby: '<ruby>来<rt>こ</rt></ruby>ない', kana: 'こない', plain: '来ない', mora: 'こ・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想來', ruby: '<ruby>来<rt>き</rt></ruby>たい', kana: 'きたい', plain: '来たい', mora: 'き・た・い' }
+        },
+        exampleRuby: 'こっちに<ruby>来<rt>き</rt></ruby>て！',
+        examplePlain: 'こっちに来て！',
+        exampleZh: '過來這邊！'
+      },
+      {
+        id: 'suru', pos: 'サ變動詞',
+        baseRuby: 'する', baseKana: 'する', basePlain: 'する', zh: '做',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '做（禮貌說法）', ruby: 'します', kana: 'します', plain: 'します', mora: 'し・ま・す' },
+          te:   { label: 'て形（請求/進行）', meaning: '做 / 請做', ruby: 'して', kana: 'して', plain: 'して', mora: 'し・て' },
+          ta:   { label: 'た形（過去）', meaning: '做了', ruby: 'した', kana: 'した', plain: 'した', mora: 'し・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不做', ruby: 'しない', kana: 'しない', plain: 'しない', mora: 'し・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想做', ruby: 'したい', kana: 'したい', plain: 'したい', mora: 'し・た・い' }
+        },
+        exampleRuby: '<ruby>今<rt>いま</rt></ruby>、<ruby>何<rt>なに</rt></ruby>してるの？',
+        examplePlain: '今、何してるの？',
+        exampleZh: '你現在在做什麼？'
+      },
+      {
+        id: 'miru', pos: '一段動詞',
+        baseRuby: '<ruby>見<rt>み</rt></ruby>る', baseKana: 'みる', basePlain: '見る', zh: '看',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '看（禮貌說法）', ruby: '<ruby>見<rt>み</rt></ruby>ます', kana: 'みます', plain: '見ます', mora: 'み・ま・す' },
+          te:   { label: 'て形（請求/試看）', meaning: '看 / 請看', ruby: '<ruby>見<rt>み</rt></ruby>て', kana: 'みて', plain: '見て', mora: 'み・て' },
+          ta:   { label: 'た形（過去）', meaning: '看過了 / 看了', ruby: '<ruby>見<rt>み</rt></ruby>た', kana: 'みた', plain: '見た', mora: 'み・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不看', ruby: '<ruby>見<rt>み</rt></ruby>ない', kana: 'みない', plain: '見ない', mora: 'み・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想看', ruby: '<ruby>見<rt>み</rt></ruby>たい', kana: 'みたい', plain: '見たい', mora: 'み・た・い' }
+        },
+        exampleRuby: 'これ、<ruby>見<rt>み</rt></ruby>てみて！',
+        examplePlain: 'これ、見てみて！',
+        exampleZh: '你看這個！'
+      },
+      {
+        id: 'kiku', pos: '五段動詞',
+        baseRuby: '<ruby>聞<rt>き</rt></ruby>く', baseKana: 'きく', basePlain: '聞く', zh: '聽 / 問',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '聽 / 問（禮貌）', ruby: '<ruby>聞<rt>き</rt></ruby>きます', kana: 'ききます', plain: '聞きます', mora: 'き・き・ま・す' },
+          te:   { label: 'て形（請求）', meaning: '請聽 / 問一下', ruby: '<ruby>聞<rt>き</rt></ruby>いて', kana: 'きいて', plain: '聞いて', mora: 'き・い・て' },
+          ta:   { label: 'た形（過去）', meaning: '聽了 / 問了', ruby: '<ruby>聞<rt>き</rt></ruby>いた', kana: 'きいた', plain: '聞いた', mora: 'き・い・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不聽 / 不問', ruby: '<ruby>聞<rt>き</rt></ruby>かない', kana: 'きかない', plain: '聞かない', mora: 'き・か・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想聽 / 想問', ruby: '<ruby>聞<rt>き</rt></ruby>きたい', kana: 'ききたい', plain: '聞きたい', mora: 'き・き・た・い' }
+        },
+        exampleRuby: 'ちょっと<ruby>聞<rt>き</rt></ruby>いてもいい？',
+        examplePlain: 'ちょっと聞いてもいい？',
+        exampleZh: '可以問你一件事嗎？'
+      },
+      {
+        id: 'hanasu', pos: '五段動詞',
+        baseRuby: '<ruby>話<rt>はな</rt></ruby>す', baseKana: 'はなす', basePlain: '話す', zh: '說 / 聊',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '說（禮貌說法）', ruby: '<ruby>話<rt>はな</rt></ruby>します', kana: 'はなします', plain: '話します', mora: 'は・な・し・ま・す' },
+          te:   { label: 'て形（請求/進行）', meaning: '請說 / 正在聊', ruby: '<ruby>話<rt>はな</rt></ruby>して', kana: 'はなして', plain: '話して', mora: 'は・な・し・て' },
+          ta:   { label: 'た形（過去）', meaning: '說了 / 聊過了', ruby: '<ruby>話<rt>はな</rt></ruby>した', kana: 'はなした', plain: '話した', mora: 'は・な・し・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不說', ruby: '<ruby>話<rt>はな</rt></ruby>さない', kana: 'はなさない', plain: '話さない', mora: 'は・な・さ・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想聊 / 想說', ruby: '<ruby>話<rt>はな</rt></ruby>したい', kana: 'はなしたい', plain: '話したい', mora: 'は・な・し・た・い' }
+        },
+        exampleRuby: 'ゆっくり<ruby>話<rt>はな</rt></ruby>してください。',
+        examplePlain: 'ゆっくり話してください。',
+        exampleZh: '請說慢一點。'
+      },
+      {
+        id: 'kau', pos: '五段動詞',
+        baseRuby: '<ruby>買<rt>か</rt></ruby>う', baseKana: 'かう', basePlain: '買う', zh: '買',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '買（禮貌說法）', ruby: '<ruby>買<rt>か</rt></ruby>います', kana: 'かいます', plain: '買います', mora: 'か・い・ま・す' },
+          te:   { label: 'て形（買來/連接）', meaning: '買了… / 請買', ruby: '<ruby>買<rt>か</rt></ruby>って', kana: 'かって', plain: '買って', mora: 'か・っ・て' },
+          ta:   { label: 'た形（過去）', meaning: '買了', ruby: '<ruby>買<rt>か</rt></ruby>った', kana: 'かった', plain: '買った', mora: 'か・っ・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不買', ruby: '<ruby>買<rt>か</rt></ruby>わない', kana: 'かわない', plain: '買わない', mora: 'か・わ・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想買', ruby: '<ruby>買<rt>か</rt></ruby>いたい', kana: 'かいたい', plain: '買いたい', mora: 'か・い・た・い' }
+        },
+        exampleRuby: 'コンビニで<ruby>水<rt>みず</rt></ruby>を<ruby>買<rt>か</rt></ruby>った。',
+        examplePlain: 'コンビニで水を買った。',
+        exampleZh: '在便利商店買了水。'
+      },
+      {
+        id: 'matsu', pos: '五段動詞',
+        baseRuby: '<ruby>待<rt>ま</rt></ruby>つ', baseKana: 'まつ', basePlain: '待つ', zh: '等',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '等（禮貌說法）', ruby: '<ruby>待<rt>ま</rt></ruby>ちます', kana: 'まちます', plain: '待ちます', mora: 'ま・ち・ま・す' },
+          te:   { label: 'て形（請求）', meaning: '等一下 / 請等', ruby: '<ruby>待<rt>ま</rt></ruby>って', kana: 'まって', plain: '待って', mora: 'ま・っ・て' },
+          ta:   { label: 'た形（過去）', meaning: '等了', ruby: '<ruby>待<rt>ま</rt></ruby>った', kana: 'まった', plain: '待った', mora: 'ま・っ・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不等', ruby: '<ruby>待<rt>ま</rt></ruby>たない', kana: 'またない', plain: '待たない', mora: 'ま・た・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想等', ruby: '<ruby>待<rt>ま</rt></ruby>ちたい', kana: 'まちたい', plain: '待ちたい', mora: 'ま・ち・た・い' }
+        },
+        exampleRuby: 'ちょっと<ruby>待<rt>ま</rt></ruby>ってください。',
+        examplePlain: 'ちょっと待ってください。',
+        exampleZh: '請稍等一下。'
+      },
+      {
+        id: 'wakaru', pos: '五段動詞',
+        baseRuby: 'わかる', baseKana: 'わかる', basePlain: 'わかる', zh: '懂 / 明白',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '懂了（禮貌）', ruby: 'わかります', kana: 'わかります', plain: 'わかります', mora: 'わ・か・り・ま・す' },
+          te:   { label: 'て形（連接）', meaning: '懂了之後…', ruby: 'わかって', kana: 'わかって', plain: 'わかって', mora: 'わ・か・っ・て' },
+          ta:   { label: 'た形（過去/懂了）', meaning: '懂了 / 知道了', ruby: 'わかった', kana: 'わかった', plain: 'わかった', mora: 'わ・か・っ・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不知道 / 不懂', ruby: 'わからない', kana: 'わからない', plain: 'わからない', mora: 'わ・か・ら・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想弄懂', ruby: 'わかりたい', kana: 'わかりたい', plain: 'わかりたい', mora: 'わ・か・り・た・い' }
+        },
+        exampleRuby: 'ごめん、よくわからない。',
+        examplePlain: 'ごめん、よくわからない。',
+        exampleZh: '抱歉，我不太懂。'
+      },
+      {
+        id: 'aru', pos: '五段動詞（例外）',
+        baseRuby: 'ある', baseKana: 'ある', basePlain: 'ある', zh: '有（物品/事情）',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '有（禮貌說法）', ruby: 'あります', kana: 'あります', plain: 'あります', mora: 'あ・り・ま・す' },
+          te:   { label: 'て形（連接）', meaning: '有…然後', ruby: 'あって', kana: 'あって', plain: 'あって', mora: 'あ・っ・て' },
+          ta:   { label: 'た形（過去）', meaning: '曾經有 / 有了', ruby: 'あった', kana: 'あった', plain: 'あった', mora: 'あ・っ・た' },
+          nai:  { label: 'ない形（例外否定）', meaning: '沒有', ruby: 'ない', kana: 'ない', plain: 'ない', mora: 'な・い' },
+          tai:  { label: '常用禮貌否定', meaning: '沒有（禮貌）', ruby: 'ありません', kana: 'ありません', plain: 'ありません', mora: 'あ・り・ま・せ・ん' }
+        },
+        exampleRuby: '<ruby>時間<rt>じかん</rt></ruby>がありますか？',
+        examplePlain: '時間がありますか？',
+        exampleZh: '你有時間嗎？'
+      },
+      {
+        id: 'iru', pos: '一段動詞',
+        baseRuby: 'いる', baseKana: 'いる', basePlain: 'いる', zh: '在 / 有（人/動物）',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '在 / 有（禮貌）', ruby: 'います', kana: 'います', plain: 'います', mora: 'い・ま・す' },
+          te:   { label: 'て形（連接）', meaning: '在…', ruby: 'いて', kana: 'いて', plain: 'いて', mora: 'い・て' },
+          ta:   { label: 'た形（過去）', meaning: '曾經在 / 在那', ruby: 'いた', kana: 'いた', plain: 'いた', mora: 'い・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不在 / 沒有', ruby: 'いない', kana: 'いない', plain: 'いない', mora: 'い・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想待在…', ruby: 'いたい', kana: 'いたい', plain: 'いたい', mora: 'い・た・い' }
+        },
+        exampleRuby: '<ruby>今<rt>いま</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>にいます。',
+        examplePlain: '今、家にいます。',
+        exampleZh: '我現在在家。'
+      },
+      {
+        id: 'neru', pos: '一段動詞',
+        baseRuby: '<ruby>寝<rt>ね</rt></ruby>る', baseKana: 'ねる', basePlain: '寝る', zh: '睡覺',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '睡覺（禮貌）', ruby: '<ruby>寝<rt>ね</rt></ruby>ます', kana: 'ねます', plain: '寝ます', mora: 'ね・ま・す' },
+          te:   { label: 'て形（連接/狀態）', meaning: '睡著 / 睡了', ruby: '<ruby>寝<rt>ね</rt></ruby>て', kana: 'ねて', plain: '寝て', mora: 'ね・て' },
+          ta:   { label: 'た形（過去）', meaning: '睡了', ruby: '<ruby>寝<rt>ね</rt></ruby>た', kana: 'ねた', plain: '寝た', mora: 'ね・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不睡', ruby: '<ruby>寝<rt>ね</rt></ruby>ない', kana: 'ねない', plain: '寝ない', mora: 'ね・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想睡覺', ruby: '<ruby>寝<rt>ね</rt></ruby>たい', kana: 'ねたい', plain: '寝たい', mora: 'ね・た・い' }
+        },
+        exampleRuby: 'もう<ruby>眠<rt>ねむ</rt></ruby>いから<ruby>寝<rt>ね</rt></ruby>たい。',
+        examplePlain: 'もう眠いから寝たい。',
+        exampleZh: '已經睏了所以想睡。'
+      },
+      {
+        id: 'okiru', pos: '一段動詞',
+        baseRuby: '<ruby>起<rt>お</rt></ruby>きる', baseKana: 'おきる', basePlain: '起きる', zh: '起床 / 發生',
+        forms: {
+          masu: { label: 'ます形（禮貌）', meaning: '起床（禮貌）', ruby: '<ruby>起<rt>お</rt></ruby>きます', kana: 'おきます', plain: '起きます', mora: 'お・き・ま・す' },
+          te:   { label: 'て形（連接/狀態）', meaning: '醒著 / 起床後', ruby: '<ruby>起<rt>お</rt></ruby>きて', kana: 'おきて', plain: '起きて', mora: 'お・き・て' },
+          ta:   { label: 'た形（過去）', meaning: '起床了', ruby: '<ruby>起<rt>お</rt></ruby>きた', kana: 'おきた', plain: '起きた', mora: 'お・き・た' },
+          nai:  { label: 'ない形（否定）', meaning: '不起床', ruby: '<ruby>起<rt>お</rt></ruby>きない', kana: 'おきない', plain: '起きない', mora: 'お・き・な・い' },
+          tai:  { label: 'たい形（願望）', meaning: '想早起 / 想起來', ruby: '<ruby>起<rt>お</rt></ruby>きたい', kana: 'おきたい', plain: '起きたい', mora: 'お・き・た・い' }
+        },
+        exampleRuby: '<ruby>朝<rt>あさ</rt></ruby>7<ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きた。',
+        examplePlain: '朝7時に起きた。',
+        exampleZh: '早上7點起床了。'
+      }
+    ];
+
+    const STORAGE_KEY = 'jp_speaking_cards_v1_weights';
+    const FORM_KEYS = ['masu', 'te', 'ta', 'nai', 'tai'];
+
+    let weights = loadWeights();
+    let currentVerb = null;
+    let currentFormKey = null;
+    let showFurigana = true;
+    let speechRate = 1.0;
+    let practicedCount = 0;
+    let correctCount = 0;
+    let isListening = false;
+    let recognition = null;
+    let cachedJaVoice = null;
+
+    const el = {
+      envBanner: document.getElementById('env-banner'),
+      toggleFurigana: document.getElementById('toggle-furigana'),
+      toggleSpeed: document.getElementById('toggle-speed'),
+      toggleVocabModal: document.getElementById('toggle-vocab-modal'),
+      closeVocabModal: document.getElementById('close-vocab-modal'),
+      resetWeights: document.getElementById('reset-weights'),
+      vocabModal: document.getElementById('vocab-modal'),
+      vocabList: document.getElementById('vocab-list'),
+      statCount: document.getElementById('stat-count'),
+      statAcc: document.getElementById('stat-acc'),
+      statWeak: document.getElementById('stat-weak'),
+      cardPos: document.getElementById('card-pos'),
+      cardFamiliarity: document.getElementById('card-familiarity'),
+      cardProb: document.getElementById('card-prob'),
+      targetFormLabel: document.getElementById('target-form-label'),
+      promptMeaning: document.getElementById('prompt-meaning'),
+      baseWord: document.getElementById('base-word'),
+      baseZh: document.getElementById('base-zh'),
+      speakBase: document.getElementById('speak-base'),
+      micBtn: document.getElementById('mic-btn'),
+      micRing: document.getElementById('mic-ring'),
+      micIcon: document.getElementById('mic-icon'),
+      micLabel: document.getElementById('mic-label'),
+      speakTarget: document.getElementById('speak-target'),
+      revealBtn: document.getElementById('reveal-btn'),
+      speechStatus: document.getElementById('speech-status'),
+      speechResultBox: document.getElementById('speech-result-box'),
+      speechHeard: document.getElementById('speech-heard'),
+      speechVerdict: document.getElementById('speech-verdict'),
+      answerPanel: document.getElementById('answer-panel'),
+      answerJp: document.getElementById('answer-jp'),
+      answerMora: document.getElementById('answer-mora'),
+      speakAnswer: document.getElementById('speak-answer'),
+      exampleJp: document.getElementById('example-jp'),
+      exampleZh: document.getElementById('example-zh'),
+      speakExample: document.getElementById('speak-example'),
+      conjugationGrid: document.getElementById('conjugation-grid'),
+      rateHard: document.getElementById('rate-hard'),
+      rateEasy: document.getElementById('rate-easy'),
+      nextBtn: document.getElementById('next-btn')
+    };
+
+    function checkEnvironment() {
+      const isFile = location.protocol === 'file:';
+      const hasRec = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+      if (isFile) {
+        el.envBanner.textContent = '提示：目前是以本機檔案開啟，部分瀏覽器會限制麥克風權限。建議放上 GitHub Pages（https://）以完整使用語音辨識。';
+        el.envBanner.classList.add('show');
+      } else if (!hasRec) {
+        el.envBanner.textContent = '提示：目前瀏覽器不支援語音辨識，建議使用 Chrome 或 Edge；發音與變形功能仍可正常使用。';
+        el.envBanner.classList.add('show');
+      }
+    }
+
+    function loadWeights() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        const map = {};
+        STAGE1_VERBS.forEach(v => {
+          map[v.id] = typeof saved[v.id] === 'number' ? saved[v.id] : 10;
+        });
+        return map;
+      } catch {
+        const map = {};
+        STAGE1_VERBS.forEach(v => { map[v.id] = 10; });
+        return map;
+      }
+    }
+
+    function saveWeights() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(weights)); } catch {}
+    }
+
+    function getTotalWeight() {
+      return STAGE1_VERBS.reduce((sum, v) => sum + (weights[v.id] || 10), 0);
+    }
+
+    function pickWeightedVerb() {
+      const pool = STAGE1_VERBS.filter(v => !currentVerb || v.id !== currentVerb.id);
+      const total = pool.reduce((sum, v) => sum + (weights[v.id] || 10), 0);
+      let r = Math.random() * total;
+      for (const v of pool) {
+        r -= (weights[v.id] || 10);
+        if (r <= 0) return v;
+      }
+      return pool[0];
+    }
+
+    function pickJapaneseVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      cachedJaVoice =
+        voices.find(v => v.lang === 'ja-JP' && /Google|Kyoko|Otoya|Nanami|Haruka/i.test(v.name)) ||
+        voices.find(v => v.lang.toLowerCase().startsWith('ja')) ||
+        null;
+      return cachedJaVoice;
+    }
+
+    function speakJapanese(text) {
+      if (!('speechSynthesis' in window)) {
+        el.speechStatus.textContent = '此瀏覽器不支援語音播放。';
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ja-JP';
+      utter.rate = speechRate;
+      const voice = cachedJaVoice || pickJapaneseVoice();
+      if (voice) utter.voice = voice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function normalizeJp(str) {
+      return (str || '')
+        .replace(/[\s、。！？!?,.\-〜～「」『』]/g, '')
+        .replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    function evaluateSpeech(transcript) {
+      const target = currentVerb.forms[currentFormKey];
+      const heardNorm = normalizeJp(transcript);
+      const tPlain = normalizeJp(target.plain);
+      const tKana = normalizeJp(target.kana);
+
+      const exact = heardNorm === tPlain || heardNorm === tKana ||
+                    heardNorm.includes(tPlain) || heardNorm.includes(tKana);
+      const bestDist = Math.min(levenshtein(heardNorm, tPlain), levenshtein(heardNorm, tKana));
+      const similarity = 1 - bestDist / Math.max(tKana.length, 1);
+
+      el.speechHeard.textContent = `系統聽到：「${transcript}」`;
+      practicedCount++;
+
+      if (exact || similarity >= 0.72) {
+        correctCount++;
+        weights[currentVerb.id] = Math.max(1, Math.round(weights[currentVerb.id] * 0.6));
+        el.speechResultBox.className = 'result-box show ok';
+        el.speechVerdict.textContent = exact
+          ? '⭕ 念對了！熟悉度提升，出現機率已降低。'
+          : '⭕ 很接近、判定通過！再聽一次標準音確認細節。';
+      } else {
+        weights[currentVerb.id] = Math.min(100, Math.round(weights[currentVerb.id] * 1.6));
+        el.speechResultBox.className = 'result-box show ng';
+        el.speechVerdict.textContent = `❌ 還差一點（正確：${target.plain} / ${target.kana}），已提高出現機率！`;
+      }
+      saveWeights();
+      revealAnswer();
+      updateStatsAndMeta();
+    }
+
+    function startListening() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        el.speechStatus.textContent = '此瀏覽器不支援語音辨識（建議用 Chrome / Edge），仍可點擊發音並手動標記熟悉度。';
+        return;
+      }
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+      recognition = new SpeechRec();
+      recognition.lang = 'ja-JP';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 3;
+
+      recognition.onstart = () => {
+        isListening = true;
+        el.micRing.classList.add('active');
+        el.micIcon.textContent = '🔴';
+        el.micLabel.textContent = '聆聽中…請說日文';
+        el.speechStatus.textContent = '正在收音（日文 ja-JP），說完會自動判斷…';
+      };
+
+      recognition.onresult = (event) => {
+        const results = Array.from(event.results[0] || []);
+        const target = currentVerb.forms[currentFormKey];
+        const tPlain = normalizeJp(target.plain);
+        const tKana = normalizeJp(target.kana);
+        const matched = results.find(r => {
+          const n = normalizeJp(r.transcript);
+          return n === tPlain || n === tKana || n.includes(tPlain) || n.includes(tKana);
+        });
+        evaluateSpeech(matched ? matched.transcript : (results[0]?.transcript || ''));
+      };
+
+      recognition.onerror = (event) => {
+        if (event.error === 'not-allowed') {
+          el.speechStatus.textContent = '麥克風權限被拒絕，請在瀏覽器網址列左側允許麥克風存取。';
+        } else if (event.error === 'no-speech') {
+          el.speechStatus.textContent = '沒有偵測到聲音，請靠近麥克風再試一次。';
+        } else {
+          el.speechStatus.textContent = `語音辨識中斷（${event.error}），請再點一次重試。`;
+        }
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        el.micRing.classList.remove('active');
+        el.micIcon.textContent = '🎙️';
+        el.micLabel.textContent = '點擊開始念';
+      };
+
+      try {
+        recognition.start();
+      } catch {
+        el.speechStatus.textContent = '無法啟動麥克風，請稍後再試。';
+      }
+    }
+
+    function updateStatsAndMeta() {
+      el.statCount.textContent = `${practicedCount} 題`;
+      el.statAcc.textContent = practicedCount > 0 ? `${Math.round((correctCount / practicedCount) * 100)}%` : '--';
+      el.statWeak.textContent = `${STAGE1_VERBS.filter(v => (weights[v.id] || 10) >= 8).length} 個`;
+      if (!currentVerb) return;
+
+      const w = weights[currentVerb.id] || 10;
+      el.cardProb.textContent = `${((w / getTotalWeight()) * 100).toFixed(1)}%`;
+      if (w >= 16) {
+        el.cardFamiliarity.textContent = '待加強';
+        el.cardFamiliarity.className = 'badge badge-weak';
+      } else if (w <= 4) {
+        el.cardFamiliarity.textContent = '已熟悉';
+        el.cardFamiliarity.className = 'badge badge-good';
+      } else {
+        el.cardFamiliarity.textContent = '練習中';
+        el.cardFamiliarity.className = 'badge badge-mid';
+      }
+    }
+
+    function revealAnswer() {
+      const target = currentVerb.forms[currentFormKey];
+      el.answerJp.innerHTML = target.ruby;
+      el.answerMora.textContent = target.mora;
+      el.exampleJp.innerHTML = currentVerb.exampleRuby;
+      el.exampleZh.textContent = currentVerb.exampleZh;
+
+      el.conjugationGrid.innerHTML = FORM_KEYS.map(key => {
+        const f = currentVerb.forms[key];
+        const isCurrent = key === currentFormKey;
+        return `
+          <button type="button" class="conj-btn ${isCurrent ? 'current' : ''}" data-speak="${f.plain}">
+            <div>
+              <div class="conj-label">${f.label} · ${f.meaning}</div>
+              <div class="conj-jp">${f.ruby}</div>
+            </div>
+            <span>🔊</span>
+          </button>
+        `;
+      }).join('');
+
+      el.conjugationGrid.querySelectorAll('.conj-btn').forEach(btn => {
+        btn.addEventListener('click', () => speakJapanese(btn.dataset.speak));
+      });
+      el.answerPanel.classList.add('show');
+    }
+
+    function loadNextCard() {
+      currentVerb = pickWeightedVerb();
+      currentFormKey = FORM_KEYS[Math.floor(Math.random() * FORM_KEYS.length)];
+      const target = currentVerb.forms[currentFormKey];
+
+      el.cardPos.textContent = currentVerb.pos;
+      el.targetFormLabel.textContent = target.label;
+      el.promptMeaning.textContent = target.meaning;
+      el.baseWord.innerHTML = currentVerb.baseRuby;
+      el.baseZh.textContent = `（${currentVerb.zh}）`;
+      el.answerPanel.classList.remove('show');
+      el.speechResultBox.className = 'result-box';
+      el.speechStatus.textContent = '點擊麥克風後直接念出日文（建議使用 Chrome / Edge）';
+      updateStatsAndMeta();
+    }
+
+    function renderVocabModal() {
+      const total = getTotalWeight();
+      const sorted = [...STAGE1_VERBS].sort((a, b) => (weights[b.id] || 10) - (weights[a.id] || 10));
+      el.vocabList.innerHTML = sorted.map(v => {
+        const w = weights[v.id] || 10;
+        const pct = ((w / total) * 100).toFixed(1);
+        return `
+          <div class="vocab-item">
+            <div><strong>${v.baseRuby}</strong><span style="color:var(--muted);">${v.zh}</span></div>
+            <div class="tabular"><span style="color:var(--muted);margin-right:10px;">權重 ${w}</span><strong>${pct}%</strong></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    el.toggleFurigana.addEventListener('click', () => {
+      showFurigana = !showFurigana;
+      document.body.classList.toggle('hide-furigana', !showFurigana);
+      el.toggleFurigana.textContent = `假名注音：${showFurigana ? '開' : '關'}`;
+    });
+    el.toggleSpeed.addEventListener('click', () => {
+      speechRate = speechRate === 1.0 ? 0.75 : 1.0;
+      el.toggleSpeed.textContent = `語速：${speechRate === 1.0 ? '自然 1.0x' : '慢速 0.75x'}`;
+    });
+    el.speakBase.addEventListener('click', () => speakJapanese(currentVerb.basePlain));
+    el.speakTarget.addEventListener('click', () => speakJapanese(currentVerb.forms[currentFormKey].plain));
+    el.speakAnswer.addEventListener('click', () => speakJapanese(currentVerb.forms[currentFormKey].plain));
+    el.speakExample.addEventListener('click', () => speakJapanese(currentVerb.examplePlain));
+    el.micBtn.addEventListener('click', startListening);
+    el.revealBtn.addEventListener('click', revealAnswer);
+    el.nextBtn.addEventListener('click', loadNextCard);
+    el.rateHard.addEventListener('click', () => {
+      weights[currentVerb.id] = Math.min(100, Math.round((weights[currentVerb.id] || 10) * 1.8));
+      saveWeights();
+      loadNextCard();
+    });
+    el.rateEasy.addEventListener('click', () => {
+      weights[currentVerb.id] = Math.max(1, Math.round((weights[currentVerb.id] || 10) * 0.4));
+      saveWeights();
+      loadNextCard();
+    });
+    el.toggleVocabModal.addEventListener('click', () => {
+      renderVocabModal();
+      el.vocabModal.classList.add('show');
+    });
+    el.closeVocabModal.addEventListener('click', () => el.vocabModal.classList.remove('show'));
+    el.vocabModal.addEventListener('click', e => {
+      if (e.target === el.vocabModal) el.vocabModal.classList.remove('show');
+    });
+    el.resetWeights.addEventListener('click', () => {
+      STAGE1_VERBS.forEach(v => { weights[v.id] = 10; });
+      saveWeights();
+      renderVocabModal();
+      updateStatsAndMeta();
+    });
+
+    if ('speechSynthesis' in window) {
+      pickJapaneseVoice();
+      window.speechSynthesis.onvoiceschanged = pickJapaneseVoice;
+    }
+    checkEnvironment();
+    loadNextCard();
+  </script>
+</body>
+</html>
