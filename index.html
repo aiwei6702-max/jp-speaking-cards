@@ -105,7 +105,6 @@
     .screen { display: none; flex: 1; flex-direction: column; }
     .screen.active { display: flex; }
 
-    /* Tactile Duolingo-style 3D Buttons */
     .duo-btn {
       display: inline-flex;
       align-items: center;
@@ -119,10 +118,7 @@
       border: 2px solid transparent;
       transition: transform 0.08s ease, border-bottom-width 0.08s ease;
     }
-    .duo-btn:active:not(:disabled) {
-      transform: translateY(3px);
-      border-bottom-width: 2px;
-    }
+    .duo-btn:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
     .duo-green { background: var(--green); color: #fff; border-color: var(--green-dark); border-bottom-width: 5px; }
     .duo-blue { background: var(--blue); color: #fff; border-color: var(--blue-dark); border-bottom-width: 5px; }
     .duo-amber { background: var(--amber); color: #1a1a1a; border-color: var(--amber-dark); border-bottom-width: 5px; }
@@ -230,19 +226,17 @@
       font-size: 20px;
       font-weight: 900;
     }
-    @media (prefers-color-scheme: dark) {
-      .form-pill { color: #7dd3fc; }
-    }
+    @media (prefers-color-scheme: dark) { .form-pill { color: #7dd3fc; } }
 
-    .prompt-meaning { font-size: 38px; font-weight: 900; line-height: 1.25; color: var(--text); margin: 0; }
+    .prompt-meaning { font-size: 36px; font-weight: 900; line-height: 1.25; color: var(--text); margin: 0; }
     .base-card {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 22px;
-      padding: 18px 28px;
+      padding: 18px 26px;
       min-width: 220px;
     }
-    .base-jp { font-size: 44px; font-weight: 900; line-height: 1.45; color: var(--text); }
+    .base-jp { font-size: 42px; font-weight: 900; line-height: 1.45; color: var(--text); }
     .base-zh { font-size: 22px; font-weight: 700; color: var(--text-sub); margin-top: 6px; }
     .listen-btn { min-height: 58px; padding: 12px 26px; font-size: 21px; }
 
@@ -262,7 +256,7 @@
     @keyframes micPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
     .status-text { font-size: 19px; font-weight: 700; color: var(--text-sub); text-align: center; min-height: 28px; }
 
-    /* Slide-Up Feedback Bar (Green / Amber / Red) */
+    /* Feedback Bar */
     .feedback-bar {
       display: none;
       position: fixed;
@@ -299,13 +293,7 @@
       padding: 12px 16px;
     }
     .feedback-jp { font-size: 32px; font-weight: 900; line-height: 1.45; color: var(--text); }
-    .pitch-inline {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      gap: 6px;
-      margin-top: 6px;
-    }
+    .pitch-inline { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; margin-top: 6px; }
     .mora-chip {
       display: inline-flex;
       flex-direction: column;
@@ -319,17 +307,10 @@
       color: var(--text);
       line-height: 1.2;
     }
-    .mora-chip.high {
-      border-color: var(--pitch-target);
-      border-top-width: 6px;
-      transform: translateY(-6px);
-    }
-    .mora-chip.low {
-      border-bottom-width: 4px;
-    }
+    .mora-chip.high { border-color: var(--pitch-target); border-top-width: 6px; transform: translateY(-6px); }
+    .mora-chip.low { border-bottom-width: 4px; }
     .mora-hl { font-size: 18px; font-weight: 800; color: var(--text-sub); }
 
-    /* Heard Candidates Selection (User picks & listens!) */
     .heard-choices { display: flex; flex-direction: column; gap: 8px; }
     .choice-btn {
       width: 100%;
@@ -348,10 +329,7 @@
       gap: 10px;
       text-align: left;
     }
-    .choice-btn.selected {
-      border-color: var(--amber-dark);
-      background: var(--blue-bg);
-    }
+    .choice-btn.selected { border-color: var(--amber-dark); background: var(--blue-bg); }
 
     .feedback-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .feedback-actions .duo-btn { flex: 1; min-width: 140px; }
@@ -461,12 +439,11 @@
     .example-jp { font-size: 26px; font-weight: 800; line-height: 1.65; }
     .example-zh { font-size: 20px; font-weight: 700; color: var(--text-sub); }
 
-    /* Slow Correction Pitch & Duration Canvas */
     .pitch-canvas-wrap {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 18px;
-      padding: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -509,16 +486,17 @@
         <div class="stage-node">
           <button id="start-stage-1" type="button" class="node-circle unlocked">1</button>
           <div class="node-label">日常生存</div>
-          <div id="home-next-form" class="node-sub">1 個單字練完全部 5 種變形</div>
+          <div id="s1-sub" class="node-sub">60 個高頻動詞 × 5 變形</div>
         </div>
         <div class="stage-node offset-right">
-          <button type="button" class="node-circle locked" disabled>2</button>
-          <div class="node-label locked">口語縮約</div>
-          <div class="node-sub">即將推出</div>
+          <button id="start-stage-2" type="button" class="node-circle unlocked" style="background:var(--blue);box-shadow:0 8px 0 var(--blue-dark);">2</button>
+          <div class="node-label">口語縮約</div>
+          <div id="s2-sub" class="node-sub">60 個口語動詞 × 5 縮約</div>
         </div>
         <div class="stage-node offset-left">
           <button type="button" class="node-circle locked" disabled>3</button>
           <div class="node-label locked">人際邀約</div>
+          <div class="node-sub">即將推出</div>
         </div>
         <div class="stage-node offset-right">
           <button type="button" class="node-circle locked" disabled>4</button>
@@ -593,16 +571,13 @@
         <button id="feedback-speak-btn" type="button" class="icon-btn" aria-label="再聽一次">🔊</button>
       </div>
 
-      <!-- Similar / Homophone Candidate List (User taps to hear & choose!) -->
       <div id="heard-choices" class="heard-choices" style="display:none;"></div>
 
-      <!-- Green (Exact Match) -->
       <div id="feedback-actions-ok" class="feedback-actions" style="display:none;">
         <button id="conj-btn-ok" type="button" class="duo-btn duo-outline">看變形</button>
         <button id="next-btn" type="button" class="duo-btn duo-green">繼續</button>
       </div>
 
-      <!-- Amber (Homophone / Similar Confirmation) -->
       <div id="feedback-actions-warn" class="feedback-actions" style="display:none;flex-direction:column;">
         <button id="confirm-same-btn" type="button" class="duo-btn duo-amber" style="width:100%;">我念的是這個發音</button>
         <div style="display:flex;gap:10px;width:100%;">
@@ -611,7 +586,6 @@
         </div>
       </div>
 
-      <!-- Red (Wrong -> Immediate Retry + Slow Pitch Correction) -->
       <div id="feedback-actions-ng" class="feedback-actions" style="display:none;flex-direction:column;">
         <button id="retry-now-btn" type="button" class="duo-btn duo-red" style="width:100%;">立刻重念</button>
         <button id="open-pitch-btn" type="button" class="duo-btn duo-blue" style="width:100%;display:none;">
@@ -625,7 +599,7 @@
     </div>
   </div>
 
-  <!-- Slow Correction Modal (Web Audio API Pitch & Duration Visualizer) -->
+  <!-- Slow Correction Modal -->
   <div id="pitch-modal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
@@ -633,16 +607,16 @@
         <button id="close-pitch-btn" type="button" class="icon-btn">✕</button>
       </div>
       <div class="modal-body" style="gap:10px;padding:12px 16px 18px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-          <div id="pitch-word-jp" style="font-size:34px;font-weight:900;"></div>
-          <button id="pitch-slow-speak-btn" type="button" class="duo-btn duo-outline" style="min-height:52px;padding:8px 16px;font-size:20px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap;">
+          <div id="pitch-word-jp" style="font-size:30px;font-weight:900;white-space:nowrap;"></div>
+          <button id="pitch-slow-speak-btn" type="button" class="duo-btn duo-outline" style="min-height:48px;padding:6px 14px;font-size:19px;white-space:nowrap;flex-shrink:0;">
             🐢 慢速 0.6x
           </button>
         </div>
 
         <div id="pitch-mora-row" class="pitch-inline" style="margin-top:2px;"></div>
 
-        <div class="pitch-canvas-wrap" style="padding:10px;">
+        <div class="pitch-canvas-wrap">
           <canvas id="pitch-canvas" width="500" height="180"></canvas>
           <div class="legend-row">
             <span><span class="dot" style="background:var(--pitch-target);"></span>標準高低</span>
@@ -680,7 +654,7 @@
           <button id="toggle-speed" type="button" class="duo-btn duo-outline" style="min-height:50px;padding:8px 20px;font-size:20px;">正常</button>
         </div>
         <button id="reset-progress-btn" type="button" class="duo-btn duo-outline" style="color:var(--red);">
-          重置熟練紀錄
+          重置目前關卡熟練紀錄
         </button>
       </div>
     </div>
@@ -708,216 +682,332 @@
   </div>
 
   <script>
-    // Tokyo standard pitch accent arrays: 1 = 高 (H), 0 = 低 (L), one entry per mora (kana char)
-    const STAGE1_VERBS = [
-      {
-        id: 'taberu', baseRuby: '<ruby>食<rt>た</rt></ruby>べる', basePlain: '食べる', zh: '吃',
-        forms: {
-          masu: { tag: 'ます形', meaning: '吃（禮貌）', ruby: '<ruby>食<rt>た</rt></ruby>べます', kana: 'たべます', plain: '食べます', pitch: [0,1,1,0] },
-          te:   { tag: 'て形',   meaning: '請吃 / 正在吃', ruby: '<ruby>食<rt>た</rt></ruby>べて', kana: 'たべて', plain: '食べて', pitch: [1,0,0] },
-          ta:   { tag: 'た形',   meaning: '吃了 / 吃過了', ruby: '<ruby>食<rt>た</rt></ruby>べた', kana: 'たべた', plain: '食べた', pitch: [1,0,0] },
-          nai:  { tag: 'ない形', meaning: '不吃', ruby: '<ruby>食<rt>た</rt></ruby>べない', kana: 'たべない', plain: '食べない', pitch: [0,1,0,0] },
-          tai:  { tag: 'たい形', meaning: '想吃', ruby: '<ruby>食<rt>た</rt></ruby>べたい', kana: 'たべたい', plain: '食べたい', pitch: [0,1,1,0] }
-        },
-        exampleRuby: 'もうお<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べた？',
-        examplePlain: 'もうお昼ご飯を食べた？', exampleZh: '你已經吃過午餐了嗎？'
-      },
-      {
-        id: 'nomu', baseRuby: '<ruby>飲<rt>の</rt></ruby>む', basePlain: '飲む', zh: '喝',
-        forms: {
-          masu: { tag: 'ます形', meaning: '喝（禮貌）', ruby: '<ruby>飲<rt>の</rt></ruby>みます', kana: 'のみます', plain: '飲みます', pitch: [0,1,1,0] },
-          te:   { tag: 'て形',   meaning: '請喝 / 正在喝', ruby: '<ruby>飲<rt>の</rt></ruby>んで', kana: 'のんで', plain: '飲んで', pitch: [1,0,0] },
-          ta:   { tag: 'た形',   meaning: '喝了', ruby: '<ruby>飲<rt>の</rt></ruby>んだ', kana: 'のんだ', plain: '飲んだ', pitch: [1,0,0] },
-          nai:  { tag: 'ない形', meaning: '不喝', ruby: '<ruby>飲<rt>の</rt></ruby>まない', kana: 'のまない', plain: '飲まない', pitch: [0,1,0,0] },
-          tai:  { tag: 'たい形', meaning: '想喝', ruby: '<ruby>飲<rt>の</rt></ruby>みたい', kana: 'のみたい', plain: '飲みたい', pitch: [0,1,1,0] }
-        },
-        exampleRuby: '<ruby>冷<rt>つめ</rt></ruby>たいコーヒーが<ruby>飲<rt>の</rt></ruby>みたい。',
-        examplePlain: '冷たいコーヒーが飲みたい。', exampleZh: '我想喝冰咖啡。'
-      },
-      {
-        id: 'iku', baseRuby: '<ruby>行<rt>い</rt></ruby>く', basePlain: '行く', zh: '去',
-        forms: {
-          masu: { tag: 'ます形', meaning: '去（禮貌）', ruby: '<ruby>行<rt>い</rt></ruby>きます', kana: 'いきます', plain: '行きます', pitch: [0,1,1,0] },
-          te:   { tag: 'て形',   meaning: '去… / 去了之後', ruby: '<ruby>行<rt>い</rt></ruby>って', kana: 'いって', plain: '行って', pitch: [0,1,1] },
-          ta:   { tag: 'た形',   meaning: '去了', ruby: '<ruby>行<rt>い</rt></ruby>った', kana: 'いった', plain: '行った', pitch: [0,1,1] },
-          nai:  { tag: 'ない形', meaning: '不去', ruby: '<ruby>行<rt>い</rt></ruby>かない', kana: 'いかない', plain: '行かない', pitch: [0,1,1,1] },
-          tai:  { tag: 'たい形', meaning: '想去', ruby: '<ruby>行<rt>い</rt></ruby>きたい', kana: 'いきたい', plain: '行きたい', pitch: [0,1,1,1] }
-        },
-        exampleRuby: '<ruby>明日<rt>あした</rt></ruby>スーパーに<ruby>行<rt>い</rt></ruby>きます。',
-        examplePlain: '明日スーパーに行きます。', exampleZh: '明天要去超市。'
-      },
-      {
-        id: 'kuru', baseRuby: '<ruby>来<rt>く</rt></ruby>る', basePlain: '来る', zh: '來',
-        forms: {
-          masu: { tag: 'ます形', meaning: '來（禮貌）', ruby: '<ruby>来<rt>き</rt></ruby>ます', kana: 'きます', plain: '来ます', pitch: [0,1,0] },
-          te:   { tag: 'て形',   meaning: '過來 / 請來', ruby: '<ruby>来<rt>き</rt></ruby>て', kana: 'きて', plain: '来て', pitch: [1,0] },
-          ta:   { tag: 'た形',   meaning: '來了', ruby: '<ruby>来<rt>き</rt></ruby>た', kana: 'きた', plain: '来た', pitch: [1,0] },
-          nai:  { tag: 'ない形', meaning: '不來', ruby: '<ruby>来<rt>こ</rt></ruby>ない', kana: 'こない', plain: '来ない', pitch: [1,0,0] },
-          tai:  { tag: 'たい形', meaning: '想來', ruby: '<ruby>来<rt>き</rt></ruby>たい', kana: 'きたい', plain: '来たい', pitch: [0,1,0] }
-        },
-        exampleRuby: 'こっちに<ruby>来<rt>き</rt></ruby>て！',
-        examplePlain: 'こっちに来て！', exampleZh: '過來這邊！'
-      },
-      {
-        id: 'suru', baseRuby: 'する', basePlain: 'する', zh: '做',
-        forms: {
-          masu: { tag: 'ます形', meaning: '做（禮貌）', ruby: 'します', kana: 'します', plain: 'します', pitch: [0,1,0] },
-          te:   { tag: 'て形',   meaning: '做 / 請做', ruby: 'して', kana: 'して', plain: 'して', pitch: [0,1] },
-          ta:   { tag: 'た形',   meaning: '做了', ruby: 'した', kana: 'した', plain: 'した', pitch: [0,1] },
-          nai:  { tag: 'ない形', meaning: '不做', ruby: 'しない', kana: 'しない', plain: 'しない', pitch: [0,1,1] },
-          tai:  { tag: 'たい形', meaning: '想做', ruby: 'したい', kana: 'したい', plain: 'したい', pitch: [0,1,1] }
-        },
-        exampleRuby: '<ruby>今<rt>いま</rt></ruby>、<ruby>何<rt>なに</rt></ruby>してるの？',
-        examplePlain: '今、何してるの？', exampleZh: '你現在在做什麼？'
-      },
-      {
-        id: 'miru', baseRuby: '<ruby>見<rt>み</rt></ruby>る', basePlain: '見る', zh: '看',
-        forms: {
-          masu: { tag: 'ます形', meaning: '看（禮貌）', ruby: '<ruby>見<rt>み</rt></ruby>ます', kana: 'みます', plain: '見ます', pitch: [0,1,0] },
-          te:   { tag: 'て形',   meaning: '看 / 請看', ruby: '<ruby>見<rt>み</rt></ruby>て', kana: 'みて', plain: '見て', pitch: [1,0] },
-          ta:   { tag: 'た形',   meaning: '看過了 / 看了', ruby: '<ruby>見<rt>み</rt></ruby>た', kana: 'みた', plain: '見た', pitch: [1,0] },
-          nai:  { tag: 'ない形', meaning: '不看', ruby: '<ruby>見<rt>み</rt></ruby>ない', kana: 'みない', plain: '見ない', pitch: [1,0,0] },
-          tai:  { tag: 'たい形', meaning: '想看', ruby: '<ruby>見<rt>み</rt></ruby>たい', kana: 'みたい', plain: '見たい', pitch: [0,1,0] }
-        },
-        exampleRuby: 'これ、<ruby>見<rt>み</rt></ruby>てみて！',
-        examplePlain: 'これ、見てみて！', exampleZh: '你看這個！'
-      },
-      {
-        id: 'kiku', baseRuby: '<ruby>聞<rt>き</rt></ruby>く', basePlain: '聞く', zh: '聽 / 問',
-        forms: {
-          masu: { tag: 'ます形', meaning: '聽 / 問（禮貌）', ruby: '<ruby>聞<rt>き</rt></ruby>きます', kana: 'ききます', plain: '聞きます', pitch: [0,1,1,0] },
-          te:   { tag: 'て形',   meaning: '請聽 / 問一下', ruby: '<ruby>聞<rt>き</rt></ruby>いて', kana: 'きいて', plain: '聞いて', pitch: [0,1,1] },
-          ta:   { tag: 'た形',   meaning: '聽了 / 問了', ruby: '<ruby>聞<rt>き</rt></ruby>いた', kana: 'きいた', plain: '聞いた', pitch: [0,1,1] },
-          nai:  { tag: 'ない形', meaning: '不聽 / 不問', ruby: '<ruby>聞<rt>き</rt></ruby>かない', kana: 'きかない', plain: '聞かない', pitch: [0,1,1,1] },
-          tai:  { tag: 'たい形', meaning: '想聽 / 想問', ruby: '<ruby>聞<rt>き</rt></ruby>きたい', kana: 'ききたい', plain: '聞きたい', pitch: [0,1,1,1] }
-        },
-        exampleRuby: 'ちょっと<ruby>聞<rt>き</rt></ruby>いてもいい？',
-        examplePlain: 'ちょっと聞いてもいい？', exampleZh: '可以問你一件事嗎？'
-      },
-      {
-        id: 'hanasu', baseRuby: '<ruby>話<rt>はな</rt></ruby>す', basePlain: '話す', zh: '說 / 聊',
-        forms: {
-          masu: { tag: 'ます形', meaning: '說（禮貌）', ruby: '<ruby>話<rt>はな</rt></ruby>します', kana: 'はなします', plain: '話します', pitch: [0,1,1,1,0] },
-          te:   { tag: 'て形',   meaning: '請說 / 正在聊', ruby: '<ruby>話<rt>はな</rt></ruby>して', kana: 'はなして', plain: '話して', pitch: [0,1,0,0] },
-          ta:   { tag: 'た形',   meaning: '說了 / 聊過了', ruby: '<ruby>話<rt>はな</rt></ruby>した', kana: 'はなした', plain: '話した', pitch: [0,1,0,0] },
-          nai:  { tag: 'ない形', meaning: '不說', ruby: '<ruby>話<rt>はな</rt></ruby>さない', kana: 'はなさない', plain: '話さない', pitch: [0,1,1,0,0] },
-          tai:  { tag: 'たい形', meaning: '想聊 / 想說', ruby: '<ruby>話<rt>はな</rt></ruby>したい', kana: 'はなしたい', plain: '話したい', pitch: [0,1,1,1,0] }
-        },
-        exampleRuby: 'ゆっくり<ruby>話<rt>はな</rt></ruby>してください。',
-        examplePlain: 'ゆっくり話してください。', exampleZh: '請說慢一點。'
-      },
-      {
-        id: 'kau', baseRuby: '<ruby>買<rt>か</rt></ruby>う', basePlain: '買う', zh: '買',
-        forms: {
-          masu: { tag: 'ます形', meaning: '買（禮貌）', ruby: '<ruby>買<rt>か</rt></ruby>います', kana: 'かいます', plain: '買います', pitch: [0,1,1,0] },
-          te:   { tag: 'て形',   meaning: '買來 / 請買', ruby: '<ruby>買<rt>か</rt></ruby>って', kana: 'かって', plain: '買って', pitch: [0,1,1] },
-          ta:   { tag: 'た形',   meaning: '買了', ruby: '<ruby>買<rt>か</rt></ruby>った', kana: 'かった', plain: '買った', pitch: [0,1,1] },
-          nai:  { tag: 'ない形', meaning: '不買', ruby: '<ruby>買<rt>か</rt></ruby>わない', kana: 'かわない', plain: '買わない', pitch: [0,1,1,1] },
-          tai:  { tag: 'たい形', meaning: '想買', ruby: '<ruby>買<rt>か</rt></ruby>いたい', kana: 'かいたい', plain: '買いたい', pitch: [0,1,1,1] }
-        },
-        exampleRuby: 'コンビニで<ruby>水<rt>みず</rt></ruby>を<ruby>買<rt>か</rt></ruby>った。',
-        examplePlain: 'コンビニで水を買った。', exampleZh: '在便利商店買了水。'
-      },
-      {
-        id: 'matsu', baseRuby: '<ruby>待<rt>ま</rt></ruby>つ', basePlain: '待つ', zh: '等',
-        forms: {
-          masu: { tag: 'ます形', meaning: '等（禮貌）', ruby: '<ruby>待<rt>ま</rt></ruby>ちます', kana: 'まちます', plain: '待ちます', pitch: [0,1,1,0] },
-          te:   { tag: 'て形',   meaning: '等一下 / 請等', ruby: '<ruby>待<rt>ま</rt></ruby>って', kana: 'まって', plain: '待って', pitch: [1,0,0] },
-          ta:   { tag: 'た形',   meaning: '等了', ruby: '<ruby>待<rt>ま</rt></ruby>った', kana: 'まった', plain: '待った', pitch: [1,0,0] },
-          nai:  { tag: 'ない形', meaning: '不等', ruby: '<ruby>待<rt>ま</rt></ruby>たない', kana: 'またない', plain: '待たない', pitch: [0,1,0,0] },
-          tai:  { tag: 'たい形', meaning: '想等', ruby: '<ruby>待<rt>ま</rt></ruby>ちたい', kana: 'まちたい', plain: '待ちたい', pitch: [0,1,1,0] }
-        },
-        exampleRuby: 'ちょっと<ruby>待<rt>ま</rt></ruby>ってください。',
-        examplePlain: 'ちょっと待ってください。', exampleZh: '請稍等一下。'
-      },
-      {
-        id: 'wakaru', baseRuby: 'わかる', basePlain: 'わかる', zh: '懂 / 明白',
-        forms: {
-          masu: { tag: 'ます形', meaning: '懂了（禮貌）', ruby: 'わかります', kana: 'わかります', plain: 'わかります', pitch: [0,1,1,1,0] },
-          te:   { tag: 'て形',   meaning: '懂了之後', ruby: 'わかって', kana: 'わかって', plain: 'わかって', pitch: [0,1,0,0] },
-          ta:   { tag: 'た形',   meaning: '懂了 / 知道了', ruby: 'わかった', kana: 'わかった', plain: 'わかった', pitch: [0,1,0,0] },
-          nai:  { tag: 'ない形', meaning: '不懂 / 不知道', ruby: 'わからない', kana: 'わからない', plain: 'わからない', pitch: [0,1,1,0,0] },
-          tai:  { tag: 'たい形', meaning: '想弄懂', ruby: 'わかりたい', kana: 'わかりたい', plain: 'わかりたい', pitch: [0,1,1,1,0] }
-        },
-        exampleRuby: 'ごめん、よくわからない。',
-        examplePlain: 'ごめん、よくわからない。', exampleZh: '抱歉，我不太懂。'
-      },
-      {
-        id: 'aru', baseRuby: 'ある', basePlain: 'ある', zh: '有（東西）',
-        forms: {
-          masu: { tag: 'ます形', meaning: '有（禮貌）', ruby: 'あります', kana: 'あります', plain: 'あります', pitch: [0,1,1,0] },
-          te:   { tag: 'て形',   meaning: '有…然後', ruby: 'あって', kana: 'あって', plain: 'あって', pitch: [1,0,0] },
-          ta:   { tag: 'た形',   meaning: '有了 / 曾有', ruby: 'あった', kana: 'あった', plain: 'あった', pitch: [1,0,0] },
-          nai:  { tag: 'ない形', meaning: '沒有', ruby: 'ない', kana: 'ない', plain: 'ない', pitch: [1,0] },
-          tai:  { tag: '禮貌否定', meaning: '沒有（禮貌）', ruby: 'ありません', kana: 'ありません', plain: 'ありません', pitch: [0,1,1,1,0] }
-        },
-        exampleRuby: '<ruby>時間<rt>じかん</rt></ruby>がありますか？',
-        examplePlain: '時間がありますか？', exampleZh: '你有時間嗎？'
-      },
-      {
-        id: 'iru', baseRuby: 'いる', basePlain: 'いる', zh: '在 / 有（人）',
-        forms: {
-          masu: { tag: 'ます形', meaning: '在（禮貌）', ruby: 'います', kana: 'います', plain: 'います', pitch: [0,1,0] },
-          te:   { tag: 'て形',   meaning: '在…', ruby: 'いて', kana: 'いて', plain: 'いて', pitch: [0,1] },
-          ta:   { tag: 'た形',   meaning: '在過 / 在那', ruby: 'いた', kana: 'いた', plain: 'いた', pitch: [0,1] },
-          nai:  { tag: 'ない形', meaning: '不在', ruby: 'いない', kana: 'いない', plain: 'いない', pitch: [0,1,1] },
-          tai:  { tag: 'たい形', meaning: '想待著', ruby: 'いたい', kana: 'いたい', plain: 'いたい', pitch: [0,1,1] }
-        },
-        exampleRuby: '<ruby>今<rt>いま</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>にいます。',
-        examplePlain: '今、家にいます。', exampleZh: '我現在在家。'
-      },
-      {
-        id: 'neru', baseRuby: '<ruby>寝<rt>ね</rt></ruby>る', basePlain: '寝る', zh: '睡覺',
-        forms: {
-          masu: { tag: 'ます形', meaning: '睡覺（禮貌）', ruby: '<ruby>寝<rt>ね</rt></ruby>ます', kana: 'ねます', plain: '寝ます', pitch: [0,1,0] },
-          te:   { tag: 'て形',   meaning: '睡著 / 睡了', ruby: '<ruby>寝<rt>ね</rt></ruby>て', kana: 'ねて', plain: '寝て', pitch: [0,1] },
-          ta:   { tag: 'た形',   meaning: '睡了', ruby: '<ruby>寝<rt>ね</rt></ruby>た', kana: 'ねた', plain: '寝た', pitch: [0,1] },
-          nai:  { tag: 'ない形', meaning: '不睡', ruby: '<ruby>寝<rt>ね</rt></ruby>ない', kana: 'ねない', plain: '寝ない', pitch: [0,1,1] },
-          tai:  { tag: 'たい形', meaning: '想睡覺', ruby: '<ruby>寝<rt>ね</rt></ruby>たい', kana: 'ねたい', plain: '寝たい', pitch: [0,1,1] }
-        },
-        exampleRuby: 'もう<ruby>眠<rt>ねむ</rt></ruby>いから<ruby>寝<rt>ね</rt></ruby>たい。',
-        examplePlain: 'もう眠いから寝たい。', exampleZh: '已經睏了所以想睡。'
-      },
-      {
-        id: 'okiru', baseRuby: '<ruby>起<rt>お</rt></ruby>きる', basePlain: '起きる', zh: '起床',
-        forms: {
-          masu: { tag: 'ます形', meaning: '起床（禮貌）', ruby: '<ruby>起<rt>お</rt></ruby>きます', kana: 'おきます', plain: '起きます', pitch: [0,1,1,0] },
-          te:   { tag: 'て形',   meaning: '醒著 / 起床後', ruby: '<ruby>起<rt>お</rt></ruby>きて', kana: 'おきて', plain: '起きて', pitch: [1,0,0] },
-          ta:   { tag: 'た形',   meaning: '起床了', ruby: '<ruby>起<rt>お</rt></ruby>きた', kana: 'おきた', plain: '起きた', pitch: [1,0,0] },
-          nai:  { tag: 'ない形', meaning: '不起床', ruby: '<ruby>起<rt>お</rt></ruby>きない', kana: 'おきない', plain: '起きない', pitch: [0,1,0,0] },
-          tai:  { tag: 'たい形', meaning: '想起床', ruby: '<ruby>起<rt>お</rt></ruby>きたい', kana: 'おきたい', plain: '起きたい', pitch: [0,1,1,0] }
-        },
-        exampleRuby: '<ruby>朝<rt>あさ</rt></ruby>7<ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きた。',
-        examplePlain: '朝7時に起きた。', exampleZh: '早上7點起床了。'
-      }
-    ];
-
-    // Exact-reading homophone kanji variants (still shown to user for explicit confirmation!)
-    const HOMOPHONES = {
-      '飲んで': ['呑んで'],
-      '飲んだ': ['呑んだ'],
-      '飲みます': ['呑みます'],
-      '飲まない': ['呑まない'],
-      '飲みたい': ['呑みたい'],
-      '行って': ['言って'],
-      '行った': ['言った'],
-      '聞いて': ['聴いて', '効いて', '利いて'],
-      '聞いた': ['聴いた', '効いた', '利いた'],
-      '聞きます': ['聴きます'],
-      '見て': ['観て', '診て', '看て'],
-      '見た': ['観た', '診た', '看た'],
-      '見ます': ['観ます', '診ます'],
-      '買って': ['勝って', '飼って', '刈って'],
-      '買った': ['勝った', '飼った', '刈った'],
-      '買います': ['飼います'],
-      '来て': ['着て'],
-      '来た': ['着た']
+    // =========================================================================
+    // Compact Daily Verb Bank (N5–N4 high-frequency verbs)
+    // g: '1' = 一段 (Ichidan), '5' = 五段 (Godan), 'k' = カ變, 's' = サ變
+    // acc: Tokyo standard dictionary accent nucleus (0 = 平板, 1..n = drop after mora n)
+    // =========================================================================
+    const VERB_BANK = {
+      taberu:    { p:'食べる',   k:'たべる',     r:'<ruby>食<rt>た</rt></ruby>べる',       z:'吃',         g:'1', acc:2, ex:'もうお<ruby>昼<rt>ひる</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べた？', exP:'もうお昼ご飯を食べた？', exZ:'你吃過午餐了嗎？' },
+      nomu:      { p:'飲む',     k:'のむ',       r:'<ruby>飲<rt>の</rt></ruby>む',         z:'喝',         g:'5', acc:1, ex:'<ruby>冷<rt>つめ</rt></ruby>たいコーヒーが<ruby>飲<rt>の</rt></ruby>みたい。', exP:'冷たいコーヒーが飲みたい。', exZ:'我想喝冰咖啡。' },
+      iku:       { p:'行く',     k:'いく',       r:'<ruby>行<rt>い</rt></ruby>く',         z:'去',         g:'5', acc:0, ex:'<ruby>明日<rt>あした</rt></ruby>スーパーに<ruby>行<rt>い</rt></ruby>くよ。', exP:'明日スーパーに行くよ。', exZ:'明天要去超市喔。' },
+      kuru:      { p:'来る',     k:'くる',       r:'<ruby>来<rt>く</rt></ruby>る',         z:'來',         g:'k', acc:1, ex:'こっちに<ruby>来<rt>き</rt></ruby>て！', exP:'こっちに来て！', exZ:'過來這邊！' },
+      suru:      { p:'する',     k:'する',       r:'する',                                 z:'做',         g:'s', acc:0, ex:'<ruby>今<rt>いま</rt></ruby>、<ruby>何<rt>なに</rt></ruby>してるの？', exP:'今、何してるの？', exZ:'你現在在做什麼？' },
+      miru:      { p:'見る',     k:'みる',       r:'<ruby>見<rt>み</rt></ruby>る',         z:'看',         g:'1', acc:1, ex:'これ、<ruby>見<rt>み</rt></ruby>てみて！', exP:'これ、見てみて！', exZ:'你看這個！' },
+      kiku:      { p:'聞く',     k:'きく',       r:'<ruby>聞<rt>き</rt></ruby>く',         z:'聽 / 問',    g:'5', acc:0, ex:'ちょっと<ruby>聞<rt>き</rt></ruby>いてもいい？', exP:'ちょっと聞いてもいい？', exZ:'可以問你一下嗎？' },
+      hanasu:    { p:'話す',     k:'はなす',     r:'<ruby>話<rt>はな</rt></ruby>す',       z:'說 / 聊',    g:'5', acc:2, ex:'ゆっくり<ruby>話<rt>はな</rt></ruby>してください。', exP:'ゆっくり話してください。', exZ:'請說慢一點。' },
+      iu:        { p:'言う',     k:'いう',       r:'<ruby>言<rt>い</rt></ruby>う',         z:'說 / 講',    g:'5', acc:0, ex:'もう一回<ruby>言<rt>い</rt></ruby>ってくれる？', exP:'もう一回言ってくれる？', exZ:'可以再說一次嗎？' },
+      kau:       { p:'買う',     k:'かう',       r:'<ruby>買<rt>か</rt></ruby>う',         z:'買',         g:'5', acc:0, ex:'コンビニで<ruby>水<rt>みず</rt></ruby>を<ruby>買<rt>か</rt></ruby>った。', exP:'コンビニで水を買った。', exZ:'在便利商店買了水。' },
+      uru:       { p:'売る',     k:'うる',       r:'<ruby>売<rt>う</rt></ruby>る',         z:'賣',         g:'5', acc:0, ex:'この<ruby>店<rt>みせ</rt></ruby>はパンを<ruby>売<rt>う</rt></ruby>ってるよ。', exP:'この店はパンを売ってるよ。', exZ:'這家店有在賣麵包喔。' },
+      matsu:     { p:'待つ',     k:'まつ',       r:'<ruby>待<rt>ま</rt></ruby>つ',         z:'等',         g:'5', acc:1, ex:'ちょっと<ruby>待<rt>ま</rt></ruby>ってください。', exP:'ちょっと待ってください。', exZ:'請稍等一下。' },
+      wakaru:    { p:'わかる',   k:'わかる',     r:'わかる',                               z:'懂 / 明白',  g:'5', acc:2, ex:'ごめん、よくわからない。', exP:'ごめん、よくわからない。', exZ:'抱歉，我不太懂。' },
+      shiru:     { p:'知る',     k:'しる',       r:'<ruby>知<rt>し</rt></ruby>る',         z:'知道 / 認識',g:'5', acc:0, ex:'その<ruby>話<rt>はなし</rt></ruby>、<ruby>知<rt>し</rt></ruby>ってる？', exP:'その話、知ってる？', exZ:'那件事你知道嗎？' },
+      aru:       { p:'ある',     k:'ある',       r:'ある',                                 z:'有（物品）', g:'5', acc:1, ex:'<ruby>時間<rt>じかん</rt></ruby>がありますか？', exP:'時間がありますか？', exZ:'你有時間嗎？' },
+      iru:       { p:'いる',     k:'いる',       r:'いる',                                 z:'在 / 有（人）',g:'1', acc:0, ex:'<ruby>今<rt>いま</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>にいます。', exP:'今、家にいます。', exZ:'我現在在家。' },
+      neru:      { p:'寝る',     k:'ねる',       r:'<ruby>寝<rt>ね</rt></ruby>る',         z:'睡覺',       g:'1', acc:0, ex:'もう<ruby>眠<rt>ねむ</rt></ruby>いから<ruby>寝<rt>ね</rt></ruby>たい。', exP:'もう眠いから寝たい。', exZ:'好睏了，想睡覺。' },
+      okiru:     { p:'起きる',   k:'おきる',     r:'<ruby>起<rt>お</rt></ruby>きる',       z:'起床',       g:'1', acc:2, ex:'<ruby>朝<rt>あさ</rt></ruby>7<ruby>時<rt>じ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きた。', exP:'朝7時に起きた。', exZ:'早上7點起床了。' },
+      kaeru:     { p:'帰る',     k:'かえる',     r:'<ruby>帰<rt>かえ</rt></ruby>る',       z:'回家 / 回去',g:'5', acc:1, ex:'そろそろ<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>るね。', exP:'そろそろ家に帰るね。', exZ:'我差不多要回家囉。' },
+      deru:      { p:'出る',     k:'でる',       r:'<ruby>出<rt>で</rt></ruby>る',         z:'出門 / 離開',g:'1', acc:1, ex:'あと5<ruby>分<rt>ふん</rt></ruby>で<ruby>家<rt>いえ</rt></ruby>を<ruby>出<rt>で</rt></ruby>る。', exP:'あと5分で家を出る。', exZ:'再5分鐘就出門。' },
+      hairu:     { p:'入る',     k:'はいる',     r:'<ruby>入<rt>はい</rt></ruby>る',       z:'進入',       g:'5', acc:1, ex:'お<ruby>風呂<rt>ふろ</rt></ruby>に<ruby>入<rt>はい</rt></ruby>ってくる。', exP:'お風呂に入ってくる。', exZ:'我去洗個澡。' },
+      noru:      { p:'乗る',     k:'のる',       r:'<ruby>乗<rt>の</rt></ruby>る',         z:'搭乘',       g:'5', acc:0, ex:'<ruby>電車<rt>でんしゃ</rt></ruby>に<ruby>乗<rt>の</rt></ruby>って<ruby>行<rt>い</rt></ruby>く。', exP:'電車に乗って行く。', exZ:'搭電車去。' },
+      oriru:     { p:'降りる',   k:'おりる',     r:'<ruby>降<rt>お</rt></ruby>りる',       z:'下車',       g:'1', acc:2, ex:'<ruby>次<rt>つぎ</rt></ruby>の<ruby>駅<rt>えき</rt></ruby>で<ruby>降<rt>お</rt></ruby>ります。', exP:'次の駅で降ります。', exZ:'在下一站下車。' },
+      aruku:     { p:'歩く',     k:'あるく',     r:'<ruby>歩<rt>ある</rt></ruby>く',       z:'走路',       g:'5', acc:2, ex:'<ruby>駅<rt>えき</rt></ruby>まで<ruby>歩<rt>ある</rt></ruby>いて10<ruby>分<rt>ぷん</rt></ruby>。', exP:'駅まで歩いて10分。', exZ:'走路到車站10分鐘。' },
+      hashiru:   { p:'走る',     k:'はしる',     r:'<ruby>走<rt>はし</rt></ruby>る',       z:'跑',         g:'5', acc:2, ex:'<ruby>遅<rt>おく</rt></ruby>れそうだから<ruby>走<rt>はし</rt></ruby>った。', exP:'遅れそうだから走った。', exZ:'快遲到了所以跑起來。' },
+      suwaru:    { p:'座る',     k:'すわる',     r:'<ruby>座<rt>すわ</rt></ruby>る',       z:'坐下',       g:'5', acc:0, ex:'どうぞここに<ruby>座<rt>すわ</rt></ruby>って。', exP:'どうぞここに座って。', exZ:'請坐這邊。' },
+      tatsu:     { p:'立つ',     k:'たつ',       r:'<ruby>立<rt>た</rt></ruby>つ',         z:'站立',       g:'5', acc:1, ex:'ずっと<ruby>立<rt>た</rt></ruby>ってて<ruby>疲<rt>つか</rt></ruby>れた。', exP:'ずっと立ってて疲れた。', exZ:'一直站著好累。' },
+      yomu:      { p:'読む',     k:'よむ',       r:'<ruby>読<rt>よ</rt></ruby>む',         z:'讀 / 閱讀',  g:'5', acc:1, ex:'この<ruby>本<rt>ほん</rt></ruby>、もう<ruby>読<rt>よ</rt></ruby>んだ？', exP:'この本、もう読んだ？', exZ:'這本書你讀完了嗎？' },
+      kaku:      { p:'書く',     k:'かく',       r:'<ruby>書<rt>か</rt></ruby>く',         z:'寫',         g:'5', acc:1, ex:'ここに<ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いて。', exP:'ここに名前を書いて。', exZ:'請把名字寫在這裡。' },
+      tsukuru:   { p:'作る',     k:'つくる',     r:'<ruby>作<rt>つく</rt></ruby>る',       z:'做 / 煮',    g:'5', acc:2, ex:'<ruby>夜<rt>よる</rt></ruby>は<ruby>自分<rt>じぶん</rt></ruby>で<ruby>作<rt>つく</rt></ruby>る。', exP:'夜は自分で作る。', exZ:'晚上自己煮。' },
+      tsukau:    { p:'使う',     k:'つかう',     r:'<ruby>使<rt>つか</rt></ruby>う',       z:'使用',       g:'5', acc:0, ex:'このカード、<ruby>使<rt>つか</rt></ruby>える？', exP:'このカード、使える？', exZ:'這張卡能用嗎？' },
+      motsu:     { p:'持つ',     k:'もつ',       r:'<ruby>持<rt>も</rt></ruby>つ',         z:'拿 / 帶',    g:'5', acc:1, ex:'<ruby>傘<rt>かさ</rt></ruby>、<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>くね。', exP:'傘、持って行くね。', exZ:'我會帶傘去喔。' },
+      oku:       { p:'置く',     k:'おく',       r:'<ruby>置<rt>お</rt></ruby>く',         z:'放',         g:'5', acc:0, ex:'そこに<ruby>置<rt>お</rt></ruby>いてください。', exP:'そこに置いてください。', exZ:'請放在那裡。' },
+      toru:      { p:'取る',     k:'とる',       r:'<ruby>取<rt>と</rt></ruby>る',         z:'拿取',       g:'5', acc:1, ex:'それ、<ruby>取<rt>と</rt></ruby>ってくれる？', exP:'それ、取ってくれる？', exZ:'可以幫我拿那個嗎？' },
+      ageru:     { p:'あげる',   k:'あげる',     r:'あげる',                               z:'給（別人）', g:'1', acc:0, ex:'これ、<ruby>友達<rt>ともだち</rt></ruby>にあげるの。', exP:'これ、友達にあげるの。', exZ:'這個是要給朋友的。' },
+      morau:     { p:'もらう',   k:'もらう',     r:'もらう',                               z:'得到 / 收到',g:'5', acc:0, ex:'お<ruby>土産<rt>みやげ</rt></ruby>をもらったよ。', exP:'お土産をもらったよ。', exZ:'收到伴手禮了喔。' },
+      kureru:    { p:'くれる',   k:'くれる',     r:'くれる',                               z:'給我',       g:'1', acc:0, ex:'<ruby>彼<rt>かれ</rt></ruby>が<ruby>教<rt>おし</rt></ruby>えてくれた。', exP:'彼が教えてくれた。', exZ:'他教我的。' },
+      kasu:      { p:'貸す',     k:'かす',       r:'<ruby>貸<rt>か</rt></ruby>す',         z:'借出',       g:'5', acc:0, ex:'ペン、<ruby>貸<rt>か</rt></ruby>してくれる？', exP:'ペン、貸してくれる？', exZ:'筆可以借我嗎？' },
+      kariru:    { p:'借りる',   k:'かりる',     r:'<ruby>借<rt>か</rt></ruby>りる',       z:'借入',       g:'1', acc:0, ex:'<ruby>傘<rt>かさ</rt></ruby>を<ruby>借<rt>か</rt></ruby>りてもいい？', exP:'傘を借りてもいい？', exZ:'可以借把傘嗎？' },
+      kaesu:     { p:'返す',     k:'かえす',     r:'<ruby>返<rt>かえ</rt></ruby>す',       z:'歸還',       g:'5', acc:1, ex:'<ruby>明日<rt>あした</rt></ruby>、<ruby>本<rt>ほん</rt></ruby>を<ruby>返<rt>かえ</rt></ruby>すね。', exP:'明日、本を返すね。', exZ:'明天把書還你喔。' },
+      au:        { p:'会う',     k:'あう',       r:'<ruby>会<rt>あ</rt></ruby>う',         z:'見面',       g:'5', acc:1, ex:'<ruby>週末<rt>しゅうまつ</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby>に<ruby>会<rt>あ</rt></ruby>う。', exP:'週末、友達に会う。', exZ:'週末要跟朋友見面。' },
+      akeru:     { p:'開ける',   k:'あける',     r:'<ruby>開<rt>あ</rt></ruby>ける',       z:'打開',       g:'1', acc:0, ex:'<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けてもいい？', exP:'窓を開けてもいい？', exZ:'可以開窗戶嗎？' },
+      shimeru:   { p:'閉める',   k:'しめる',     r:'<ruby>閉<rt>し</rt></ruby>める',       z:'關上',       g:'1', acc:2, ex:'ドアを<ruby>閉<rt>し</rt></ruby>めてね。', exP:'ドアを閉めてね。', exZ:'記得關門喔。' },
+      tsukeru:   { p:'つける',   k:'つける',     r:'つける',                               z:'開燈 / 開電器',g:'1', acc:2, ex:'エアコン、つけていい？', exP:'エアコン、つけていい？', exZ:'可以開冷氣嗎？' },
+      kesu:      { p:'消す',     k:'けす',       r:'<ruby>消<rt>け</rt></ruby>す',         z:'關燈 / 刪除',g:'5', acc:0, ex:'<ruby>電気<rt>でんき</rt></ruby>を<ruby>消<rt>け</rt></ruby>してね。', exP:'電気を消してね。', exZ:'記得關燈喔。' },
+      oshieru:   { p:'教える',   k:'おしえる',   r:'<ruby>教<rt>おし</rt></ruby>える',     z:'教 / 告訴',  g:'1', acc:0, ex:'<ruby>道<rt>みち</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。', exP:'道を教えてください。', exZ:'請告訴我路怎麼走。' },
+      narau:     { p:'習う',     k:'ならう',     r:'<ruby>習<rt>なら</rt></ruby>う',       z:'學習',       g:'5', acc:2, ex:'<ruby>日本語<rt>にほんご</rt></ruby>を<ruby>習<rt>なら</rt></ruby>ってる。', exP:'日本語を習ってる。', exZ:'正在學日文。' },
+      hataraku:  { p:'働く',     k:'はたらく',   r:'<ruby>働<rt>はたら</rt></ruby>く',     z:'工作',       g:'5', acc:0, ex:'<ruby>毎日<rt>まいにち</rt></ruby>、<ruby>駅<rt>えき</rt></ruby>のそばで<ruby>働<rt>はたら</rt></ruby>いてる。', exP:'毎日、駅のそばで働いてる。', exZ:'每天在車站附近工作。' },
+      yasumu:    { p:'休む',     k:'やすむ',     r:'<ruby>休<rt>やす</rt></ruby>む',       z:'休息 / 請假',g:'5', acc:2, ex:'<ruby>今日<rt>きょう</rt></ruby>は<ruby>早<rt>はや</rt></ruby>く<ruby>休<rt>やす</rt></ruby>もう。', exP:'今日は早く休もう。', exZ:'今天早點休息吧。' },
+      asobu:     { p:'遊ぶ',     k:'あそぶ',     r:'<ruby>遊<rt>あそ</rt></ruby>ぶ',       z:'玩',         g:'5', acc:0, ex:'また<ruby>今度<rt>こんど</rt></ruby><ruby>遊<rt>あそ</rt></ruby>ぼうよ！', exP:'また今度遊ぼうよ！', exZ:'下次再一起玩吧！' },
+      tomaru:    { p:'止まる',   k:'とまる',     r:'<ruby>止<rt>と</rt></ruby>まる',       z:'停下',       g:'5', acc:0, ex:'エレベーターが<ruby>止<rt>と</rt></ruby>まった。', exP:'エレベーターが止まった。', exZ:'電梯停了。' },
+      kiru:      { p:'切る',     k:'きる',       r:'<ruby>切<rt>き</rt></ruby>る',         z:'切 / 掛電話',g:'5', acc:1, ex:'あとで<ruby>野菜<rt>やさい</rt></ruby>を<ruby>切<rt>き</rt></ruby>る。', exP:'あとで野菜を切る。', exZ:'等一下要切蔬菜。' },
+      kiru_wear: { p:'着る',     k:'きる',       r:'<ruby>着<rt>き</rt></ruby>る',         z:'穿（上衣）', g:'1', acc:0, ex:'<ruby>寒<rt>さむ</rt></ruby>いからジャケットを<ruby>着<rt>き</rt></ruby>て。', exP:'寒いからジャケットを着て。', exZ:'很冷，穿上外套吧。' },
+      nugu:      { p:'脱ぐ',     k:'ぬぐ',       r:'<ruby>脱<rt>ぬ</rt></ruby>ぐ',         z:'脫',         g:'5', acc:1, ex:'ここで<ruby>靴<rt>くつ</rt></ruby>を<ruby>脱<rt>ぬ</rt></ruby>いでね。', exP:'ここで靴を脱いでね。', exZ:'在這裡脫鞋喔。' },
+      arau:      { p:'洗う',     k:'あらう',     r:'<ruby>洗<rt>あら</rt></ruby>う',       z:'洗',         g:'5', acc:0, ex:'<ruby>手<rt>て</rt></ruby>を<ruby>洗<rt>あら</rt></ruby>ってから<ruby>食<rt>た</rt></ruby>べよう。', exP:'手を洗ってから食べよう。', exZ:'洗完手再吃吧。' },
+      yobu:      { p:'呼ぶ',     k:'よぶ',       r:'<ruby>呼<rt>よ</rt></ruby>ぶ',         z:'叫 / 呼喚',  g:'5', acc:0, ex:'タクシーを<ruby>呼<rt>よ</rt></ruby>んでくれる？', exP:'タクシーを呼んでくれる？', exZ:'可以幫我叫計程車嗎？' },
+      isogu:     { p:'急ぐ',     k:'いそぐ',     r:'<ruby>急<rt>いそ</rt></ruby>ぐ',       z:'趕快',       g:'5', acc:2, ex:'ちょっと<ruby>急<rt>いそ</rt></ruby>いでるんだ。', exP:'ちょっと急いでるんだ。', exZ:'我現在有點趕時間。' },
+      owaru:     { p:'終わる',   k:'おわる',     r:'<ruby>終<rt>お</rt></ruby>わる',       z:'結束',       g:'5', acc:0, ex:'<ruby>仕事<rt>しごと</rt></ruby>、もうすぐ<ruby>終<rt>お</rt></ruby>わる。', exP:'仕事、もうすぐ終わる。', exZ:'工作快結束了。' },
+      hajimaru:  { p:'始まる',   k:'はじまる',   r:'<ruby>始<rt>はじ</rt></ruby>まる',     z:'開始',       g:'5', acc:0, ex:'<ruby>映画<rt>えいが</rt></ruby>、7<ruby>時<rt>じ</rt></ruby>に<ruby>始<rt>はじ</rt></ruby>まるよ。', exP:'映画、7時に始まるよ。', exZ:'電影7點開始喔。' },
+      tsukareru: { p:'疲れる',   k:'つかれる',   r:'<ruby>疲<rt>つか</rt></ruby>れる',     z:'累 / 疲倦',  g:'1', acc:3, ex:'<ruby>今日<rt>きょう</rt></ruby>はすごく<ruby>疲<rt>つか</rt></ruby>れた。', exP:'今日はすごく疲れた。', exZ:'今天真的超累。' },
+      // --- Stage 2 fresh everyday verbs (for natural spoken contractions!) ---
+      wasureru:  { p:'忘れる',   k:'わすれる',   r:'<ruby>忘<rt>わす</rt></ruby>れる',     z:'忘記',       g:'1', acc:0, ex:'<ruby>鍵<rt>かぎ</rt></ruby>、また<ruby>忘<rt>わす</rt></ruby>れちゃった。', exP:'鍵、また忘れちゃった。', exZ:'鑰匙又忘記帶了。' },
+      oboeru:    { p:'覚える',   k:'おぼえる',   r:'<ruby>覚<rt>おぼ</rt></ruby>える',     z:'記住',       g:'1', acc:3, ex:'<ruby>単語<rt>たんご</rt></ruby>、<ruby>少<rt>すこ</rt></ruby>しずつ<ruby>覚<rt>おぼ</rt></ruby>えなきゃ。', exP:'単語、少しずつ覚えなきゃ。', exZ:'單字得一點一點記起來。' },
+      shiraberu: { p:'調べる',   k:'しらべる',   r:'<ruby>調<rt>しら</rt></ruby>べる',     z:'查資料',     g:'1', acc:3, ex:'スマホで<ruby>調<rt>しら</rt></ruby>べてみるね。', exP:'スマホで調べてみるね。', exZ:'我用手機查查看喔。' },
+      erabu:     { p:'選ぶ',     k:'えらぶ',     r:'<ruby>選<rt>えら</rt></ruby>ぶ',       z:'選擇 / 挑',  g:'5', acc:2, ex:'どっちにするか<ruby>選<rt>えら</rt></ruby>べない。', exP:'どっちにするか選べない。', exZ:'選不出來要哪個。' },
+      tamesu:    { p:'試す',     k:'ためす',     r:'<ruby>試<rt>ため</rt></ruby>す',       z:'嘗試',       g:'5', acc:2, ex:'<ruby>新<rt>あたら</rt></ruby>しい<ruby>方法<rt>ほうほう</rt></ruby>、<ruby>試<rt>ため</rt></ruby>してみる。', exP:'新しい方法、試してみる。', exZ:'我來試試新方法。' },
+      kimeru:    { p:'決める',   k:'きめる',     r:'<ruby>決<rt>き</rt></ruby>める',       z:'決定',       g:'1', acc:0, ex:'<ruby>早<rt>はや</rt></ruby>く<ruby>予定<rt>よてい</rt></ruby>を<ruby>決<rt>き</rt></ruby>めなきゃ。', exP:'早く予定を決めなきゃ。', exZ:'得趕快決定行程了。' },
+      kaeru_chg: { p:'変える',   k:'かえる',     r:'<ruby>変<rt>か</rt></ruby>える',       z:'改變 / 換',  g:'1', acc:0, ex:'<ruby>時間<rt>じかん</rt></ruby>を<ruby>変<rt>か</rt></ruby>えられるかな？', exP:'時間を変えられるかな？', exZ:'不知道能不能改時間？' },
+      naosu:     { p:'直す',     k:'なおす',     r:'<ruby>直<rt>なお</rt></ruby>す',       z:'修理 / 修改',g:'5', acc:2, ex:'これ、<ruby>自分<rt>じぶん</rt></ruby>で<ruby>直<rt>なお</rt></ruby>せるよ。', exP:'これ、自分で直せるよ。', exZ:'這個我自己修得好喔。' },
+      katazukeru:{ p:'片付ける', k:'かたづける', r:'<ruby>片付<rt>かたづ</rt></ruby>ける', z:'整理 / 收拾',g:'1', acc:4, ex:'<ruby>部屋<rt>へや</rt></ruby>、そろそろ<ruby>片付<rt>かたづ</rt></ruby>けなきゃ。', exP:'部屋、そろそろ片付けなきゃ。', exZ:'房間差不多該整理了。' },
+      toru_pic:  { p:'撮る',     k:'とる',       r:'<ruby>撮<rt>と</rt></ruby>る',         z:'拍照',       g:'5', acc:1, ex:'ここで<ruby>写真<rt>しゃしん</rt></ruby><ruby>撮<rt>と</rt></ruby>ってみる？', exP:'ここで写真撮ってみる？', exZ:'要在這裡拍張照試試嗎？' },
+      okuru:     { p:'送る',     k:'おくる',     r:'<ruby>送<rt>おく</rt></ruby>る',       z:'寄 / 傳送',  g:'5', acc:0, ex:'あとでLINE<ruby>送<rt>おく</rt></ruby>るね。', exP:'あとでLINE送るね。', exZ:'等一下傳 LINE 給你喔。' },
+      harau:     { p:'払う',     k:'はらう',     r:'<ruby>払<rt>はら</rt></ruby>う',       z:'付錢',       g:'5', acc:2, ex:'カードで<ruby>払<rt>はら</rt></ruby>えるかな。', exP:'カードで払えるかな。', exZ:'不知道能不能刷卡。' },
+      tameru:    { p:'貯める',   k:'ためる',     r:'<ruby>貯<rt>た</rt></ruby>める',       z:'存錢 / 累積',g:'1', acc:0, ex:'お<ruby>金<rt>かね</rt></ruby>、<ruby>貯<rt>た</rt></ruby>めなきゃ！', exP:'お金、貯めなきゃ！', exZ:'得開始存錢了！' },
+      sagasu:    { p:'探す',     k:'さがす',     r:'<ruby>探<rt>さが</rt></ruby>す',       z:'尋找',       g:'5', acc:0, ex:'<ruby>鍵<rt>かぎ</rt></ruby>を<ruby>探<rt>さが</rt></ruby>してるんだ。', exP:'鍵を探してるんだ。', exZ:'我正在找鑰匙。' },
+      mitsukeru: { p:'見つける', k:'みつける',   r:'<ruby>見<rt>み</rt></ruby>つける',     z:'找到',       g:'1', acc:0, ex:'いいカフェ、<ruby>見<rt>み</rt></ruby>つけちゃうかも。', exP:'いいカフェ、見つけちゃうかも。', exZ:'說不定會找到很棒的咖啡廳。' },
+      tetsudau:  { p:'手伝う',   k:'てつだう',   r:'<ruby>手伝<rt>てつだ</rt></ruby>う',   z:'幫忙',       g:'5', acc:3, ex:'よかったら<ruby>手伝<rt>てつだ</rt></ruby>ってみるよ。', exP:'よかったら手伝ってみるよ。', exZ:'不介意的話我來幫忙試試。' },
+      sasou:     { p:'誘う',     k:'さそう',     r:'<ruby>誘<rt>さそ</rt></ruby>う',       z:'邀請 / 約',  g:'5', acc:0, ex:'あの子も<ruby>誘<rt>さそ</rt></ruby>ってみる？', exP:'あの子も誘ってみる？', exZ:'要不要也約他看看？' },
+      kotowaru:  { p:'断る',     k:'ことわる',   r:'<ruby>断<rt>ことわ</rt></ruby>る',     z:'拒絕',       g:'5', acc:3, ex:'<ruby>今回<rt>こんかい</rt></ruby>は<ruby>断<rt>ことわ</rt></ruby>らなきゃ。', exP:'今回は断らなきゃ。', exZ:'這次必須拒絕了。' },
+      ayamaru:   { p:'謝る',     k:'あやまる',   r:'<ruby>謝<rt>あやま</rt></ruby>る',     z:'道歉',       g:'5', acc:3, ex:'ちゃんと<ruby>謝<rt>あやま</rt></ruby>らなきゃね。', exP:'ちゃんと謝らなきゃね。', exZ:'得好好道歉呢。' },
+      tanomu:    { p:'頼む',     k:'たのむ',     r:'<ruby>頼<rt>たの</rt></ruby>む',       z:'拜託 / 點餐',g:'5', acc:2, ex:'ラーメン、<ruby>頼<rt>たの</rt></ruby>んでみる！', exP:'ラーメン、頼んでみる！', exZ:'我來點拉麵試試看！' },
+      okureru:   { p:'遅れる',   k:'おくれる',   r:'<ruby>遅<rt>おく</rt></ruby>れる',     z:'遲到',       g:'1', acc:0, ex:'このままじゃ<ruby>遅<rt>おく</rt></ruby>れちゃう。', exP:'このままじゃ遅れちゃう。', exZ:'再這樣下去會遲到。' },
+      tsuzukeru: { p:'続ける',   k:'つづける',   r:'<ruby>続<rt>つづ</rt></ruby>ける',     z:'繼續',       g:'1', acc:0, ex:'<ruby>毎日<rt>まいにち</rt></ruby><ruby>続<rt>つづ</rt></ruby>けてみるよ。', exP:'毎日続けてみるよ。', exZ:'我會試著每天繼續下去。' },
+      yameru:    { p:'やめる',   k:'やめる',     r:'やめる',                               z:'停止 / 戒掉',g:'1', acc:0, ex:'<ruby>夜更<rt>よふ</rt></ruby>かし、やめなきゃ。', exP:'夜更かし、やめなきゃ。', exZ:'得戒掉熬夜了。' },
+      hajimeru:  { p:'始める',   k:'はじめる',   r:'<ruby>始<rt>はじ</rt></ruby>める',     z:'開始（去做）',g:'1', acc:0, ex:'そろそろ<ruby>始<rt>はじ</rt></ruby>めなきゃ。', exP:'そろそろ始めなきゃ。', exZ:'差不多該開始了。' },
+      nareru:    { p:'慣れる',   k:'なれる',     r:'<ruby>慣<rt>な</rt></ruby>れる',       z:'習慣',       g:'1', acc:2, ex:'すぐ<ruby>慣<rt>な</rt></ruby>れるよ、大丈夫！', exP:'すぐ慣れるよ、大丈夫！', exZ:'很快就會習慣的，沒問題！' },
+      suteru:    { p:'捨てる',   k:'すてる',     r:'<ruby>捨<rt>す</rt></ruby>てる',       z:'丟掉',       g:'1', acc:0, ex:'これ、<ruby>捨<rt>す</rt></ruby>てちゃう？', exP:'これ、捨てちゃう？', exZ:'這個要丟掉嗎？' },
+      nokosu:    { p:'残す',     k:'のこす',     r:'<ruby>残<rt>のこ</rt></ruby>す',       z:'留下 / 吃剩',g:'5', acc:2, ex:'もったいないから<ruby>残<rt>のこ</rt></ruby>さないで。', exP:'もったいないから残さないで。', exZ:'很浪費不要剩下來喔。' },
+      mazeru:    { p:'混ぜる',   k:'まぜる',     r:'<ruby>混<rt>ま</rt></ruby>ぜる',       z:'攪拌 / 混合',g:'1', acc:2, ex:'よく<ruby>混<rt>ま</rt></ruby>ぜてから<ruby>飲<rt>の</rt></ruby>んで。', exP:'よく混ぜてから飲んで。', exZ:'拌勻再喝喔。' },
+      hakobu:    { p:'運ぶ',     k:'はこぶ',     r:'<ruby>運<rt>はこ</rt></ruby>ぶ',       z:'搬運',       g:'5', acc:0, ex:'これ、<ruby>一人<rt>ひとり</rt></ruby>で<ruby>運<rt>はこ</rt></ruby>べる？', exP:'これ、一人で運べる？', exZ:'這個你一個人搬得動嗎？' },
+      sagasu_chg:{ p:'換える',   k:'かえる',     r:'<ruby>換<rt>か</rt></ruby>える',       z:'更換 / 兌換',g:'1', acc:0, ex:'<ruby>電池<rt>でんち</rt></ruby>を<ruby>換<rt>か</rt></ruby>えなきゃ。', exP:'電池を換えなきゃ。', exZ:'得換電池了。' },
+      chigau:    { p:'違う',     k:'ちがう',     r:'<ruby>違<rt>ちが</rt></ruby>う',       z:'不一樣 / 錯了',g:'5', acc:0, ex:'それ、ちょっと<ruby>違<rt>ちが</rt></ruby>うよ。', exP:'それ、ちょっと違うよ。', exZ:'那個不太一樣喔。' },
+      warau:     { p:'笑う',     k:'わらう',     r:'<ruby>笑<rt>わら</rt></ruby>う',       z:'笑',         g:'5', acc:0, ex:'つい<ruby>笑<rt>わら</rt></ruby>っちゃう。', exP:'つい笑っちゃう。', exZ:'忍不住笑出來。' },
+      naku:      { p:'泣く',     k:'なく',       r:'<ruby>泣<rt>な</rt></ruby>く',         z:'哭',         g:'5', acc:0, ex:'この<ruby>映画<rt>えいが</rt></ruby>、<ruby>絶対<rt>ぜったい</rt></ruby><ruby>泣<rt>な</rt></ruby>いちゃう。', exP:'この映画、絶対泣いちゃう。', exZ:'這部電影絕對會看哭。' },
+      kangaeru:  { p:'考える',   k:'かんがえる', r:'<ruby>考<rt>かんが</rt></ruby>える',   z:'思考 / 考慮',g:'1', acc:3, ex:'もうちょっと<ruby>考<rt>かんが</rt></ruby>えてみるね。', exP:'もうちょっと考えてみるね。', exZ:'我再多考慮一下喔。' },
+      setsuyaku: { p:'予約する', k:'よやくする', r:'<ruby>予約<rt>よやく</rt></ruby>する', z:'預約',       g:'s', acc:0, ex:'<ruby>早<rt>はや</rt></ruby>く<ruby>予約<rt>よやく</rt></ruby>しなきゃ。', exP:'早く予約しなきゃ。', exZ:'得趕快預約了。' },
+      denwasuru: { p:'電話する', k:'でんわする', r:'<ruby>電話<rt>でんわ</rt></ruby>する', z:'打電話',     g:'s', acc:0, ex:'<ruby>着<rt>つ</rt></ruby>いたら<ruby>電話<rt>でんわ</rt></ruby>するね。', exP:'着いたら電話するね。', exZ:'到了我打電話給你喔。' },
+      benkyou:   { p:'勉強する', k:'べんきょうする', r:'<ruby>勉強<rt>べんきょう</rt></ruby>する', z:'讀書 / 學習', g:'s', acc:0, ex:'<ruby>毎日<rt>まいにち</rt></ruby>10<ruby>分<rt>ぷん</rt></ruby><ruby>勉強<rt>べんきょう</rt></ruby>してる。', exP:'毎日10分勉強してる。', exZ:'每天讀書10分鐘。' },
+      renraku:   { p:'連絡する', k:'れんらくする', r:'<ruby>連絡<rt>れんらく</rt></ruby>する', z:'聯絡',       g:'s', acc:0, ex:'あとで<ruby>連絡<rt>れんらく</rt></ruby>してみるね。', exP:'あとで連絡してみるね。', exZ:'晚點我聯絡看看喔。' },
+      shinpai:   { p:'心配する', k:'しんぱいする', r:'<ruby>心配<rt>しんぱい</rt></ruby>する', z:'擔心',       g:'s', acc:0, ex:'そんなに<ruby>心配<rt>しんぱい</rt></ruby>しないで。', exP:'そんなに心配しないで。', exZ:'別那麼擔心啦。' },
+      sanpo:     { p:'散歩する', k:'さんぽする', r:'<ruby>散歩<rt>さんぽ</rt></ruby>する', z:'散步',       g:'s', acc:0, ex:'<ruby>公園<rt>こうえん</rt></ruby>で<ruby>散歩<rt>さんぽ</rt></ruby>してる。', exP:'公園で散歩してる。', exZ:'正在公園散步。' }
     };
 
-    const FORM_KEYS = ['masu', 'te', 'ta', 'nai', 'tai'];
-    const STORAGE_WEIGHTS = 'jp_speaking_cards_v2_weights';
+    const STAGE1_IDS = [
+      'taberu','nomu','iku','kuru','suru','miru','kiku','hanasu','iu','kau',
+      'uru','matsu','wakaru','shiru','aru','iru','neru','okiru','kaeru','deru',
+      'hairu','noru','oriru','aruku','hashiru','suwaru','tatsu','yomu','kaku','tsukuru',
+      'tsukau','motsu','oku','toru','ageru','morau','kureru','kasu','kariru','kaesu',
+      'au','akeru','shimeru','tsukeru','kesu','oshieru','narau','hataraku','yasumu','asobu',
+      'tomaru','kiru','kiru_wear','nugu','arau','yobu','isogu','owaru','hajimaru','tsukareru'
+    ]; // 60 verbs
 
-    let weights = loadWeights();
+    const STAGE2_IDS = [
+      'taberu','nomu','iku','kuru','suru','miru','kiku','hanasu','kau','tsukuru',
+      'tsukau','kaku','yomu','kaeru','matsu','akeru','shimeru','tsukeru','kesu','oshieru',
+      'wasureru','oboeru','shiraberu','erabu','tamesu','kimeru','kaeru_chg','naosu','katazukeru','toru_pic',
+      'okuru','harau','tameru','sagasu','mitsukeru','tetsudau','sasou','kotowaru','ayamaru','tanomu',
+      'okureru','tsuzukeru','yameru','hajimeru','nareru','suteru','nokosu','mazeru','hakobu','sagasu_chg',
+      'chigau','warau','naku','kangaeru','setsuyaku','denwasuru','benkyou','renraku','shinpai','sanpo'
+    ]; // 60 verbs
+
+    // =========================================================================
+    // Rule-Based Japanese Conjugation + Tokyo Pitch Accent Engine
+    // =========================================================================
+    const GODAN_MAPS = {
+      u:  { i:'い', a:'わ', e:'え', te:'って', ta:'った', chau:'っちゃう' },
+      ku: { i:'き', a:'か', e:'け', te:'いて', ta:'いた', chau:'いちゃう' },
+      gu: { i:'ぎ', a:'が', e:'げ', te:'いで', ta:'いだ', chau:'いじゃう' },
+      su: { i:'し', a:'さ', e:'せ', te:'して', ta:'した', chau:'しちゃう' },
+      tsu:{ i:'ち', a:'た', e:'て', te:'って', ta:'った', chau:'っちゃう' },
+      nu: { i:'に', a:'な', e:'ね', te:'んで', ta:'んだ', chau:'んじゃう' },
+      bu: { i:'び', a:'ば', e:'べ', te:'んで', ta:'んだ', chau:'んじゃう' },
+      mu: { i:'み', a:'ま', e:'め', te:'んで', ta:'んだ', chau:'んじゃう' },
+      ru: { i:'り', a:'ら', e:'れ', te:'って', ta:'った', chau:'っちゃう' }
+    };
+    const KANA_ROW = { 'う':'u','く':'ku','ぐ':'gu','す':'su','つ':'tsu','ぬ':'nu','ぶ':'bu','む':'mu','る':'ru' };
+
+    function splitMorae(kana) {
+      const chars = Array.from(kana || '');
+      const small = new Set(['ゃ','ゅ','ょ','ぁ','ぃ','ぅ','ぇ','ぉ','ャ','ュ','ョ','ァ','ィ','ゥ','ェ','ォ']);
+      const out = [];
+      for (const ch of chars) {
+        if (small.has(ch) && out.length > 0) out[out.length - 1] += ch;
+        else out.push(ch);
+      }
+      return out;
+    }
+
+    function pitchFromNucleus(n, len) {
+      const arr = new Array(len).fill(0);
+      if (len === 0) return arr;
+      if (n === 0) {
+        if (len === 1) return [1];
+        for (let i = 1; i < len; i++) arr[i] = 1;
+        return arr;
+      }
+      if (n === 1) { arr[0] = 1; return arr; }
+      for (let i = 1; i < Math.min(n, len); i++) arr[i] = 1;
+      return arr;
+    }
+
+    function computePitch(acc, formKey, g, moraeLen) {
+      if (acc === 0) {
+        if (formKey === 'masu' || formKey === 'nakya') return pitchFromNucleus(Math.max(1, moraeLen - 1), moraeLen);
+        return pitchFromNucleus(0, moraeLen);
+      }
+      if (formKey === 'masu' || formKey === 'tai' || formKey === 'temiru' || formKey === 'kanou') {
+        return pitchFromNucleus(Math.max(1, moraeLen - 1), moraeLen);
+      }
+      if (formKey === 'nai' || formKey === 'nakya') {
+        return pitchFromNucleus(Math.max(1, moraeLen - 2), moraeLen);
+      }
+      // te / ta / teru / chau
+      if (g === '1') return pitchFromNucleus(Math.max(1, acc - 1), moraeLen);
+      if (g === 'k') return pitchFromNucleus(1, moraeLen);
+      return pitchFromNucleus(Math.max(1, Math.min(acc, moraeLen - 2)), moraeLen);
+    }
+
+    function stripTail(str, n) {
+      return str.slice(0, str.length - n);
+    }
+
+    function conjugateVerb(id) {
+      const v = VERB_BANK[id];
+      const { p, k, r, z, g, acc } = v;
+      const forms = {};
+      const addForm = (key, tag, meaning, plain, kana, ruby, pitchOverride) => {
+        const mLen = splitMorae(kana).length;
+        forms[key] = {
+          tag, meaning, plain, kana, ruby,
+          pitch: pitchOverride || computePitch(acc, key, g, mLen)
+        };
+      };
+
+      if (g === '1') {
+        const sp = stripTail(p, 1), sk = stripTail(k, 1), sr = stripTail(r, 1);
+        addForm('masu',   'ます形',   `${z}（禮貌）`,       sp+'ます',     sk+'ます',     sr+'ます');
+        addForm('te',     'て形',     `請${z} / 連接`,     sp+'て',       sk+'て',       sr+'て');
+        addForm('ta',     'た形',     `${z}了`,             sp+'た',       sk+'た',       sr+'た');
+        addForm('nai',    'ない形',   `不${z}`,             sp+'ない',     sk+'ない',     sr+'ない');
+        addForm('tai',    'たい形',   `想${z}`,             sp+'たい',     sk+'たい',     sr+'たい');
+        addForm('teru',   '〜てる',   `正在${z}`,           sp+'てる',     sk+'てる',     sr+'てる');
+        addForm('chau',   '〜ちゃう', `${z}掉了 / 不小心`,  sp+'ちゃう',   sk+'ちゃう',   sr+'ちゃう');
+        addForm('nakya',  '〜なきゃ', `必須${z}`,           sp+'なきゃ',   sk+'なきゃ',   sr+'なきゃ');
+        addForm('temiru', '〜てみる', `試著${z}看看`,       sp+'てみる',   sk+'てみる',   sr+'てみる');
+        addForm('kanou',  '可能形',   `可以${z} / 能${z}`,  sp+'られる',   sk+'られる',   sr+'られる');
+      } else if (g === 'k') {
+        addForm('masu',   'ます形',   '來（禮貌）',         '来ます',     'きます',     '<ruby>来<rt>き</rt></ruby>ます');
+        addForm('te',     'て形',     '過來 / 請來',        '来て',       'きて',       '<ruby>来<rt>き</rt></ruby>て');
+        addForm('ta',     'た形',     '來了',               '来た',       'きた',       '<ruby>来<rt>き</rt></ruby>た');
+        addForm('nai',    'ない形',   '不來',               '来ない',     'こない',     '<ruby>来<rt>こ</rt></ruby>ない');
+        addForm('tai',    'たい形',   '想來',               '来たい',     'きたい',     '<ruby>来<rt>き</rt></ruby>たい');
+        addForm('teru',   '〜てる',   '來了 / 正在來',      '来てる',     'きてる',     '<ruby>来<rt>き</rt></ruby>てる');
+        addForm('chau',   '〜ちゃう', '過來了 / 就來了',    '来ちゃう',   'きちゃう',   '<ruby>来<rt>き</rt></ruby>ちゃう');
+        addForm('nakya',  '〜なきゃ', '必須來',             '来なきゃ',   'こなきゃ',   '<ruby>来<rt>こ</rt></ruby>なきゃ');
+        addForm('temiru', '〜てみる', '來看看',             '来てみる',   'きてみる',   '<ruby>来<rt>き</rt></ruby>てみる');
+        addForm('kanou',  '可能形',   '可以來 / 來得了',    '来られる',   'こられる',   '<ruby>来<rt>こ</rt></ruby>られる');
+      } else if (g === 's') {
+        const sp = stripTail(p, 2), sk = stripTail(k, 2), sr = stripTail(r, 2);
+        const zShort = z.split('/')[0].trim();
+        addForm('masu',   'ます形',   `${zShort}（禮貌）`,  sp+'します',   sk+'します',   sr+'します');
+        addForm('te',     'て形',     `請${zShort} / 連接`, sp+'して',     sk+'して',     sr+'して');
+        addForm('ta',     'た形',     `${zShort}了`,        sp+'した',     sk+'した',     sr+'した');
+        addForm('nai',    'ない形',   `不${zShort}`,        sp+'しない',   sk+'しない',   sr+'しない');
+        addForm('tai',    'たい形',   `想${zShort}`,        sp+'したい',   sk+'したい',   sr+'したい');
+        addForm('teru',   '〜てる',   `正在${zShort}`,      sp+'してる',   sk+'してる',   sr+'してる');
+        addForm('chau',   '〜ちゃう', `${zShort}完了 / 不小心`, sp+'しちゃう', sk+'しちゃう', sr+'しちゃう');
+        addForm('nakya',  '〜なきゃ', `必須${zShort}`,      sp+'しなきゃ', sk+'しなきゃ', sr+'しなきゃ');
+        addForm('temiru', '〜てみる', `試著${zShort}看看`,  sp+'してみる', sk+'してみる', sr+'してみる');
+        addForm('kanou',  '可能形',   `可以${zShort}`,      sp+'できる',   sk+'できる',   sr+'できる', pitchFromNucleus(sk ? 0 : 2, splitMorae(sk+'できる').length));
+      } else {
+        // Godan ('5')
+        const last = k[k.length - 1];
+        const m = GODAN_MAPS[KANA_ROW[last]];
+        const sp = stripTail(p, 1), sk = stripTail(k, 1), sr = stripTail(r, 1);
+        const teSuf = id === 'iku' ? 'って' : m.te;
+        const taSuf = id === 'iku' ? 'った' : m.ta;
+        const chauSuf = id === 'iku' ? 'っちゃう' : m.chau;
+        const chauTag = chauSuf.includes('じ') ? '〜じゃう' : '〜ちゃう';
+
+        addForm('masu',   'ます形', `${z}（禮貌）`, sp+m.i+'ます', sk+m.i+'ます', sr+m.i+'ます');
+        addForm('te',     'て形',   `請${z} / 連接`, sp+teSuf, sk+teSuf, sr+teSuf);
+        addForm('ta',     'た形',   `${z}了`, sp+taSuf, sk+taSuf, sr+taSuf);
+        if (id === 'aru') {
+          addForm('nai', 'ない形', '沒有', 'ない', 'ない', 'ない', [1,0]);
+          addForm('tai', '禮貌否定', '沒有（禮貌）', 'ありません', 'ありません', 'ありません', [0,1,1,1,0]);
+        } else {
+          addForm('nai', 'ない形', `不${z}`, sp+m.a+'ない', sk+m.a+'ない', sr+m.a+'ない');
+          addForm('tai', 'たい形', `想${z}`, sp+m.i+'たい', sk+m.i+'たい', sr+m.i+'たい');
+        }
+        addForm('teru',   '〜てる',   `正在${z}`, sp+teSuf+'る', sk+teSuf+'る', sr+teSuf+'る');
+        addForm('chau',   chauTag,    `${z}掉了 / 不小心`, sp+chauSuf, sk+chauSuf, sr+chauSuf);
+        addForm('nakya',  '〜なきゃ', `必須${z}`, sp+m.a+'なきゃ', sk+m.a+'なきゃ', sr+m.a+'なきゃ');
+        addForm('temiru', '〜てみる', `試著${z}看看`, sp+teSuf+'みる', sk+teSuf+'みる', sr+teSuf+'みる');
+        addForm('kanou',  '可能形',   `可以${z} / 能${z}`, sp+m.e+'る', sk+m.e+'る', sr+m.e+'る');
+      }
+
+      return {
+        id,
+        baseRuby: r,
+        basePlain: p,
+        zh: z,
+        forms,
+        exampleRuby: v.ex,
+        examplePlain: v.exP,
+        exampleZh: v.exZ
+      };
+    }
+
+    const STAGE1_VERBS = STAGE1_IDS.map(conjugateVerb);
+    const STAGE2_VERBS = STAGE2_IDS.map(conjugateVerb);
+
+    // Exact-reading homophones & natural spoken ら抜き variants (always ask user to confirm!)
+    const HOMOPHONES = {
+      '飲んで': ['呑んで'], '飲んだ': ['呑んだ'], '飲みます': ['呑みます'],
+      '飲まない': ['呑まない'], '飲みたい': ['呑みたい'],
+      '飲んでる': ['呑んでる'], '飲んじゃう': ['呑んじゃう'], '飲まなきゃ': ['呑まなきゃ'],
+      '飲んでみる': ['呑んでみる'], '飲める': ['呑める'],
+      '行って': ['言って'], '行った': ['言った'], '行ってる': ['言ってる'],
+      '行っちゃう': ['言っちゃう'], '行ってみる': ['言ってみる'],
+      '聞いて': ['聴いて', '効いて', '利いて'], '聞いた': ['聴いた', '効いた', '利いた'],
+      '聞きます': ['聴きます'], '聞いてる': ['聴いてる', '効いてる'], '聞いちゃう': ['聴いちゃう'],
+      '聞いてみる': ['聴いてみる'], '聞ける': ['聴ける'],
+      '見て': ['観て', '診て', '看て'], '見た': ['観た', '診た', '看た'], '見ます': ['観ます', '診ます'],
+      '見てる': ['観てる', '診てる'], '見ちゃう': ['観ちゃう'], '見てみる': ['観てみる'],
+      '買ってる': ['勝ってる', '飼ってる'], '買っちゃう': ['勝っちゃう', '飼っちゃう'],
+      '買ってみる': ['勝ってみる'], '買える': ['帰る', '変える', '換える', '替える'],
+      '買って': ['勝って', '飼って', '刈って'], '買った': ['勝った', '飼った', '刈った'], '買います': ['飼います'],
+      '来て': ['着て'], '来た': ['着た'], '来てる': ['着てる'], '来ちゃう': ['着ちゃう'], '来てみる': ['着てみる'],
+      '作ってる': ['造ってる', '創ってる'], '作れる': ['造れる', '創れる'],
+      '書いてる': ['描いてる', '掻いてる'], '書ける': ['掛ける', '欠ける', '駆ける'],
+      '帰る': ['変える', '換える', '替える'], '変えて': ['換えて', '替えて'], '換えて': ['変えて', '替えて'],
+      '撮って': ['取って', '採って'], '取って': ['撮って', '採って'], '撮ってる': ['取ってる'],
+      // Natural spoken ら抜き potential forms (explicitly confirmed by user!)
+      '食べられる': ['食べれる'], '見られる': ['見れる', '観れる'], '来られる': ['来れる'],
+      '忘れられる': ['忘れれる'], '覚えられる': ['覚えれる'], '調べられる': ['調べれる'],
+      '決められる': ['決めれる'], '変えられる': ['変えれる'], '換えられる': ['換えれる'],
+      '片付けられる': ['片付けれる'], '貯められる': ['貯めれる'], '見つけられる': ['見つけれる'],
+      '遅れられる': ['遅れれる'], '続けられる': ['続けれる'], 'やめられる': ['やめれる'],
+      '始められる': ['始めれる'], '慣れられる': ['慣れれる'], '捨てられる': ['捨てれる'],
+      '混ぜられる': ['混ぜれる'], '考えられる': ['考えれる'], '開けられる': ['開けれる'], '閉められる': ['閉めれる']
+    };
+
+    const STAGES = {
+      stage1: {
+        id: 'stage1',
+        verbs: STAGE1_VERBS,
+        formKeys: ['masu', 'te', 'ta', 'nai', 'tai'],
+        storageKey: 'jp_speaking_cards_v2_weights'
+      },
+      stage2: {
+        id: 'stage2',
+        verbs: STAGE2_VERBS,
+        formKeys: ['teru', 'chau', 'nakya', 'temiru', 'kanou'],
+        storageKey: 'jp_speaking_cards_s2_weights'
+      }
+    };
+
+    let activeStage = STAGES.stage1;
+    let weights = loadWeights(activeStage);
     let showFurigana = true;
     let speechRate = 1.0;
     let cachedJaVoice = null;
@@ -931,7 +1021,6 @@
     let recognition = null;
     let selectedWarnWord = '';
 
-    // Web Audio API Pitch Visualizer State
     let audioCtx = null;
     let micStream = null;
     let pitchRaf = null;
@@ -940,21 +1029,21 @@
 
     const $ = id => document.getElementById(id);
 
-    function loadWeights() {
+    function loadWeights(stage) {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_WEIGHTS) || '{}');
+        const saved = JSON.parse(localStorage.getItem(stage.storageKey) || '{}');
         const map = {};
-        STAGE1_VERBS.forEach(v => { map[v.id] = typeof saved[v.id] === 'number' ? saved[v.id] : 10; });
+        stage.verbs.forEach(v => { map[v.id] = typeof saved[v.id] === 'number' ? saved[v.id] : 10; });
         return map;
       } catch {
         const map = {};
-        STAGE1_VERBS.forEach(v => { map[v.id] = 10; });
+        stage.verbs.forEach(v => { map[v.id] = 10; });
         return map;
       }
     }
 
     function saveWeights() {
-      try { localStorage.setItem(STORAGE_WEIGHTS, JSON.stringify(weights)); } catch {}
+      try { localStorage.setItem(activeStage.storageKey, JSON.stringify(weights)); } catch {}
     }
 
     function showScreen(name) {
@@ -974,7 +1063,7 @@
     }
 
     function pickWeightedVerb(excludeId) {
-      const pool = STAGE1_VERBS.filter(v => !excludeId || v.id !== excludeId);
+      const pool = activeStage.verbs.filter(v => !excludeId || v.id !== excludeId);
       const total = pool.reduce((sum, v) => sum + (weights[v.id] || 10), 0);
       let r = Math.random() * total;
       for (const v of pool) {
@@ -984,10 +1073,15 @@
       return pool[0];
     }
 
-    // Practice ALL 5 conjugations of ONE word in random order before switching!
     function buildWordRound(verb) {
-      const order = shuffle(FORM_KEYS);
-      return order.map(formKey => ({ verb, formKey, missed: false, speechFails: 0 }));
+      return shuffle(activeStage.formKeys).map(formKey => ({ verb, formKey, missed: false, speechFails: 0 }));
+    }
+
+    function startStage(stageId) {
+      activeStage = STAGES[stageId] || STAGES.stage1;
+      weights = loadWeights(activeStage);
+      currentVerb = null;
+      startRound();
     }
 
     function startRound(specificVerb) {
@@ -1001,7 +1095,7 @@
     }
 
     function updateProgress() {
-      $('progress-fill').style.width = `${Math.round((masteredInRound / FORM_KEYS.length) * 100)}%`;
+      $('progress-fill').style.width = `${Math.round((masteredInRound / activeStage.formKeys.length) * 100)}%`;
     }
 
     function checkEnv() {
@@ -1020,15 +1114,16 @@
     }
 
     function loadCurrentCard() {
+      const totalForms = activeStage.formKeys.length;
       if (roundQueue.length === 0) {
         $('complete-title').innerHTML = `${currentVerb.baseRuby} 練完了！`;
-        $('complete-score').textContent = `一次答對 ${firstTryCorrect} / ${FORM_KEYS.length}`;
+        $('complete-score').textContent = `一次答對 ${firstTryCorrect} / ${totalForms}`;
         showScreen('screen-complete');
         return;
       }
       currentCard = roundQueue[0];
       const f = currentCard.verb.forms[currentCard.formKey];
-      $('form-pill').textContent = `${f.tag}｜第 ${masteredInRound + 1} / ${FORM_KEYS.length} 題`;
+      $('form-pill').textContent = `${f.tag}｜第 ${masteredInRound + 1} / ${totalForms} 題`;
       $('prompt-meaning').textContent = f.meaning;
       $('base-jp').innerHTML = currentCard.verb.baseRuby;
       $('base-zh').textContent = currentCard.verb.zh;
@@ -1081,7 +1176,7 @@
     }
 
     function renderPitchMoraRow(container, f) {
-      const morae = Array.from(f.kana || '');
+      const morae = splitMorae(f.kana);
       const pitch = f.pitch || [];
       container.innerHTML = morae.map((ch, idx) => {
         const isHigh = pitch[idx] === 1;
@@ -1101,16 +1196,13 @@
       const tPlain = normalizeJp(f.plain);
       const tKana = normalizeJp(f.kana);
 
-      // Strict exact pronunciation/kanji match
       if (heard === tPlain || heard === tKana || (tPlain.length >= 2 && heard.includes(tPlain))) {
         return 'exact';
       }
-      // Known exact-sound homophone kanji variant -> ask user to confirm!
       const homophones = (HOMOPHONES[f.plain] || []).map(normalizeJp);
       if (homophones.some(h => heard === h || (h.length >= 2 && heard.includes(h)))) {
         return 'homophone';
       }
-      // Similar / close sound (e.g. 読んで vs 飲んで, なんで vs 飲んで, ので vs のんで)
       const dist = Math.min(levenshtein(heard, tPlain), levenshtein(heard, tKana));
       if (dist <= 1 || (tKana.length >= 3 && 1 - dist / tKana.length >= 0.5)) {
         return 'similar';
@@ -1190,7 +1282,6 @@
         return;
       }
 
-      // Wrong or similar -> never silently pass! Show what was heard (clickable!) + pitch pattern!
       currentCard.missed = true;
       currentCard.speechFails = (currentCard.speechFails || 0) + 1;
       weights[currentCard.verb.id] = Math.min(100, Math.round(weights[currentCard.verb.id] * 1.8));
@@ -1260,15 +1351,10 @@
       };
 
       recognition.onerror = (e) => {
-        if (e.error === 'not-allowed') {
-          $('status-text').textContent = '請允許 Chrome 使用麥克風';
-        } else if (e.error === 'no-speech') {
-          $('status-text').textContent = '沒收到聲音，等按鈕變紅再念';
-        } else if (e.error === 'network') {
-          $('status-text').textContent = '網路不穩，請再試一次';
-        } else if (e.error !== 'aborted') {
-          $('status-text').textContent = '收音中斷，請再試一次';
-        }
+        if (e.error === 'not-allowed') $('status-text').textContent = '請允許 Chrome 使用麥克風';
+        else if (e.error === 'no-speech') $('status-text').textContent = '沒收到聲音，等按鈕變紅再念';
+        else if (e.error === 'network') $('status-text').textContent = '網路不穩，請再試一次';
+        else if (e.error !== 'aborted') $('status-text').textContent = '收音中斷，請再試一次';
       };
 
       recognition.onend = () => {
@@ -1282,14 +1368,9 @@
         }
       };
 
-      try {
-        recognition.start();
-      } catch {
-        $('status-text').textContent = '無法啟動麥克風，請稍後再試';
-      }
+      try { recognition.start(); } catch { $('status-text').textContent = '無法啟動麥克風，請稍後再試'; }
     }
 
-    // --- Web Audio API Pitch (F0) & Duration Visualizer ---
     function cssVar(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     }
@@ -1318,9 +1399,7 @@
       let d = 0;
       while (d < len - 1 && c[d] > c[d + 1]) d++;
       let maxVal = -1, maxPos = -1;
-      for (let i = d; i < len; i++) {
-        if (c[i] > maxVal) { maxVal = c[i]; maxPos = i; }
-      }
+      for (let i = d; i < len; i++) { if (c[i] > maxVal) { maxVal = c[i]; maxPos = i; } }
       if (maxPos <= 0) return { freq: -1, rms };
       const freq = sampleRate / maxPos;
       if (freq < 75 || freq > 460) return { freq: -1, rms };
@@ -1331,7 +1410,7 @@
       const canvas = $('pitch-canvas');
       const ctx = canvas.getContext('2d');
       const W = canvas.width, H = canvas.height;
-      const padL = 20, padR = 20, padT = 36, padB = 46;
+      const padL = 20, padR = 20, padT = 32, padB = 42;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
       const highY = padT + 14;
@@ -1339,41 +1418,36 @@
 
       ctx.clearRect(0, 0, W, H);
 
-      const morae = Array.from(f.kana || '');
+      const morae = splitMorae(f.kana);
       const pitch = f.pitch || [];
       const count = Math.max(morae.length, 1);
       const segW = plotW / count;
 
-      // Grid lines + Mora labels (18px+ crisp!)
-      ctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
+      ctx.font = count > 6
+        ? '800 18px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif'
+        : '800 22px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
       ctx.textAlign = 'center';
       ctx.strokeStyle = cssVar('--pitch-grid') || '#cbd5e1';
       ctx.lineWidth = 1.5;
 
       for (let i = 0; i <= count; i++) {
         const x = padL + i * segW;
-        ctx.beginPath();
-        ctx.moveTo(x, padT);
-        ctx.lineTo(x, H - padB);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
       }
       for (let i = 0; i < count; i++) {
-        const cx = padL + (i + 0.5) * segW;
         ctx.fillStyle = cssVar('--text') || '#1a1a1a';
-        ctx.fillText(morae[i], cx, H - 14);
+        ctx.fillText(morae[i], padL + (i + 0.5) * segW, H - 14);
       }
 
-      // Target Pitch Contour (Step line + Dots)
       ctx.strokeStyle = cssVar('--pitch-target') || '#1cb0f6';
       ctx.lineWidth = 5;
       ctx.lineCap = 'round';
       ctx.beginPath();
       for (let i = 0; i < count; i++) {
         const y = pitch[i] === 1 ? highY : lowY;
-        const x1 = padL + i * segW + 10;
-        const x2 = padL + (i + 1) * segW - 10;
-        if (i === 0) ctx.moveTo(x1, y);
-        else ctx.lineTo(x1, y);
+        const x1 = padL + i * segW + 8;
+        const x2 = padL + (i + 1) * segW - 8;
+        if (i === 0) ctx.moveTo(x1, y); else ctx.lineTo(x1, y);
         ctx.lineTo(x2, y);
       }
       ctx.stroke();
@@ -1382,12 +1456,9 @@
         const cx = padL + (i + 0.5) * segW;
         const cy = pitch[i] === 1 ? highY : lowY;
         ctx.fillStyle = cssVar('--pitch-target') || '#1cb0f6';
-        ctx.beginPath();
-        ctx.arc(cx, cy, 8, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
       }
 
-      // User Live Pitch Trace (normalized to their own voice range)
       const voiced = samples.filter(s => s.freq > 0);
       if (voiced.length > 0) {
         const freqs = voiced.map(s => s.freq).sort((a, b) => a - b);
@@ -1407,16 +1478,12 @@
             const x = padL + Math.min(1, Math.max(0, (s.t - firstT) / dur)) * plotW;
             const norm = Math.min(1, Math.max(0, (s.freq - minF) / span));
             const y = lowY - norm * (lowY - highY);
-            if (!drawing) { ctx.moveTo(x, y); drawing = true; }
-            else ctx.lineTo(x, y);
-          } else {
-            drawing = false;
-          }
+            if (!drawing) { ctx.moveTo(x, y); drawing = true; } else ctx.lineTo(x, y);
+          } else { drawing = false; }
         });
         ctx.stroke();
       }
 
-      // Progress playhead when recording
       if (typeof progressRatio === 'number' && progressRatio >= 0 && progressRatio <= 1) {
         const px = padL + progressRatio * plotW;
         ctx.fillStyle = 'rgba(234, 88, 12, 0.16)';
@@ -1435,16 +1502,12 @@
     }
 
     async function startPitchRecording() {
-      if (isRecordingPitch) {
-        stopPitchRecording();
-        return;
-      }
+      if (isRecordingPitch) { stopPitchRecording(); return; }
       if (!navigator.mediaDevices?.getUserMedia) {
         $('pitch-status').textContent = '此瀏覽器不支援麥克風波形分析，請用 Chrome。';
         return;
       }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-
       try {
         micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
       } catch {
@@ -1486,8 +1549,7 @@
           } else {
             const firstT = pitchSamples.find(s => s.freq > 0).t;
             const lastT = [...pitchSamples].reverse().find(s => s.freq > 0).t;
-            const durSec = (lastT - firstT).toFixed(2);
-            $('pitch-status').textContent = `錄音約 ${durSec} 秒！對照藍線（標準高低）與橘線（你的聲音），看轉折與長短拍是否一致。`;
+            $('pitch-status').textContent = `錄音約 ${(lastT - firstT).toFixed(2)} 秒！對照藍線（標準高低）與橘線（你的聲音）。`;
           }
           return;
         }
@@ -1513,7 +1575,7 @@
 
     function openConjugations() {
       const verb = currentCard.verb;
-      $('conj-list').innerHTML = FORM_KEYS.map(k => {
+      $('conj-list').innerHTML = activeStage.formKeys.map(k => {
         const f = verb.forms[k];
         const isCurrent = k === currentCard.formKey;
         return `
@@ -1535,7 +1597,8 @@
     }
 
     // Event Bindings
-    $('start-stage-1').addEventListener('click', () => startRound());
+    $('start-stage-1').addEventListener('click', () => startStage('stage1'));
+    $('start-stage-2').addEventListener('click', () => startStage('stage2'));
     $('next-form-btn').addEventListener('click', () => startRound());
     $('repeat-form-btn').addEventListener('click', () => startRound(currentVerb));
     $('back-home-btn').addEventListener('click', () => showScreen('screen-home'));
@@ -1561,7 +1624,6 @@
       loadCurrentCard();
     });
 
-    // Amber Homophone Confirmation -> user explicitly verifies sound matches!
     $('confirm-same-btn').addEventListener('click', () => {
       if (!currentCard.missed) {
         firstTryCorrect++;
@@ -1579,19 +1641,16 @@
     });
     $('warn-pitch-btn').addEventListener('click', openPitchModal);
 
-    // Red Retry & Slow Pitch Correction
     $('retry-now-btn').addEventListener('click', () => {
       hideFeedback();
       $('status-text').textContent = '再念一次這題';
     });
     $('open-pitch-btn').addEventListener('click', openPitchModal);
     $('skip-later-btn').addEventListener('click', () => {
-      const card = roundQueue.shift();
-      roundQueue.push(card);
+      roundQueue.push(roundQueue.shift());
       loadCurrentCard();
     });
 
-    // Pitch Modal
     $('close-pitch-btn').addEventListener('click', closePitchModal);
     $('pitch-back-retry-btn').addEventListener('click', () => {
       closePitchModal();
@@ -1602,13 +1661,11 @@
     $('pitch-record-btn').addEventListener('click', startPitchRecording);
     $('pitch-modal').addEventListener('click', e => { if (e.target === $('pitch-modal')) closePitchModal(); });
 
-    // Conjugations Modal
     $('conj-btn-ok').addEventListener('click', openConjugations);
     $('conj-btn-ng').addEventListener('click', openConjugations);
     $('close-conj-btn').addEventListener('click', () => $('conj-modal').classList.remove('show'));
     $('conj-modal').addEventListener('click', e => { if (e.target === $('conj-modal')) $('conj-modal').classList.remove('show'); });
 
-    // Settings Modal
     const openSettings = () => $('settings-modal').classList.add('show');
     $('home-settings-btn').addEventListener('click', openSettings);
     $('lesson-settings-btn').addEventListener('click', openSettings);
@@ -1625,7 +1682,7 @@
       $('toggle-speed').textContent = speechRate === 1.0 ? '正常' : '慢速';
     });
     $('reset-progress-btn').addEventListener('click', () => {
-      STAGE1_VERBS.forEach(v => { weights[v.id] = 10; });
+      activeStage.verbs.forEach(v => { weights[v.id] = 10; });
       saveWeights();
       $('settings-modal').classList.remove('show');
     });
