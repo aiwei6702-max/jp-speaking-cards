@@ -293,6 +293,23 @@
       padding: 12px 16px;
     }
     .feedback-jp { font-size: 32px; font-weight: 900; line-height: 1.45; color: var(--text); }
+    .rule-box {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--red);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .feedback-bar.warn .rule-box { border-left-color: var(--amber); }
+    .rule-diag {
+      color: var(--red-text);
+      margin-bottom: 4px;
+    }
+    .feedback-bar.warn .rule-diag { color: var(--amber-text); }
     .pitch-inline { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px; margin-top: 6px; }
     .mora-chip {
       display: inline-flex;
@@ -570,6 +587,8 @@
         </div>
         <button id="feedback-speak-btn" type="button" class="icon-btn" aria-label="再聽一次">🔊</button>
       </div>
+
+      <div id="feedback-rule" class="rule-box" style="display:none;"></div>
 
       <div id="heard-choices" class="heard-choices" style="display:none;"></div>
 
@@ -947,6 +966,8 @@
 
       return {
         id,
+        g,
+        baseKana: k,
         baseRuby: r,
         basePlain: p,
         zh: z,
@@ -1184,10 +1205,173 @@
       }).join('');
     }
 
+    function getBaseRule(verb, formKey) {
+      const { id, g, baseKana, basePlain } = verb;
+      const last = baseKana[baseKana.length - 1];
+      if (g === '1') {
+        const map = {
+          masu:   'ます形（一段）：去掉字尾「る」，加上「ます」',
+          te:     'て形（一段）：去掉字尾「る」，加上「て」',
+          ta:     'た形（一段）：去掉字尾「る」，加上「た」',
+          nai:    '否定形（一段）：去掉字尾「る」，加上「ない」',
+          tai:    'たい形（一段）：去掉字尾「る」，加上「たい」',
+          teru:   '〜てる（一段）：去掉字尾「る」，加上「てる」',
+          chau:   '〜ちゃう（一段）：去掉字尾「る」，加上「ちゃう」',
+          nakya:  '〜なきゃ（一段）：去掉字尾「る」，加上「なきゃ」',
+          temiru: '〜てみる（一段）：去掉字尾「る」，加上「てみる」',
+          kanou:  '可能形（一段）：去掉字尾「る」，加上「られる」（口語常簡稱「れる」）'
+        };
+        return map[formKey] || '';
+      }
+      if (g === 'k') {
+        if (['nai','nakya','kanou'].includes(formKey)) {
+          const endMap = { nai: 'ない', nakya: 'なきゃ', kanou: 'られる' };
+          return `例外「来る」：把「く」改成「こ」，加上「${endMap[formKey]}」`;
+        }
+        const endMap = {
+          masu: 'ます', te: 'て', ta: 'た', tai: 'たい',
+          teru: 'てる', chau: 'ちゃう', temiru: 'てみる'
+        };
+        return `例外「来る」：把「く」改成「き」，加上「${endMap[formKey]}」`;
+      }
+      if (g === 's') {
+        if (formKey === 'kanou') return '例外「する」：可能形直接把「する」改成「できる」';
+        const endMap = {
+          masu: 'ます', te: 'て', ta: 'た', nai: 'ない', tai: 'たい',
+          teru: 'てる', chau: 'ちゃう', nakya: 'なきゃ', temiru: 'てみる'
+        };
+        return `例外「する」：把「する」改成「し」，加上「${endMap[formKey]}」`;
+      }
+      // Godan ('5')
+      const row = GODAN_MAPS[KANA_ROW[last]];
+      if (formKey === 'masu') {
+        return `ます形：字尾變成い段音，加上「ます」（${last} → ${row.i}＋ます）`;
+      }
+      if (formKey === 'tai') {
+        return `たい形：字尾變成い段音，加上「たい」（${last} → ${row.i}＋たい）`;
+      }
+      if (formKey === 'nai') {
+        if (id === 'aru') return '例外「ある」：否定形直接變成「ない」';
+        return last === 'う'
+          ? '否定形：字尾「う」要變成「わ」（不是あ），加上「ない」'
+          : `否定形：字尾變成あ段音，加上「ない」（${last} → ${row.a}＋ない）`;
+      }
+      if (formKey === 'nakya') {
+        return last === 'う'
+          ? '〜なきゃ：字尾「う」變成「わ」，加上「なきゃ」'
+          : `〜なきゃ：字尾變成あ段音，加上「なきゃ」（${last} → ${row.a}＋なきゃ）`;
+      }
+      if (formKey === 'kanou') {
+        return `可能形：字尾變成え段音，加上「る」（${last} → ${row.e}＋る）`;
+      }
+
+      // te / ta / teru / chau / temiru
+      const sufMap = {
+        te:     { lbl:'て形',     u:'って',   k:'いて',   g:'いで',   s:'して',   m:'んで' },
+        ta:     { lbl:'た形',     u:'った',   k:'いた',   g:'いだ',   s:'した',   m:'んだ' },
+        teru:   { lbl:'〜てる',   u:'ってる', k:'いてる', g:'いでる', s:'してる', m:'んでる' },
+        chau:   { lbl:'〜ちゃう', u:'っちゃう', k:'いちゃう', g:'いじゃう', s:'しちゃう', m:'んじゃう' },
+        temiru: { lbl:'〜てみる', u:'ってみる', k:'いてみる', g:'いでみる', s:'してみる', m:'んでみる' }
+      };
+      const sm = sufMap[formKey];
+      if (!sm) return '';
+      if (id === 'iku') {
+        return `例外「行く」：把「く」改成「${sm.u}」（不是「${sm.k}」）`;
+      }
+      if ('うつる'.includes(last)) {
+        const note = last === 'る' ? `（「${basePlain}」是五段動詞）` : '';
+        return `${sm.lbl}：字尾「${last}」去掉，加上「${sm.u}」（う・つ・る → 促音便）${note}`;
+      }
+      if ('むぶぬ'.includes(last)) {
+        return `${sm.lbl}：字尾「${last}」去掉，加上「${sm.m}」（む・ぶ・ぬ → 撥音＋濁音）`;
+      }
+      if (last === 'く') return `${sm.lbl}：字尾「く」去掉，加上「${sm.k}」`;
+      if (last === 'ぐ') return `${sm.lbl}：字尾「ぐ」去掉，加上「${sm.g}」（濁音）`;
+      if (last === 'す') return `${sm.lbl}：字尾「す」去掉，加上「${sm.s}」`;
+      return '';
+    }
+
+    function diagnoseMistake(verb, formKey, heardRaw) {
+      const heard = normalizeJp(heardRaw);
+      if (!heard) return '';
+      const f = verb.forms[formKey];
+      const tKana = normalizeJp(f.kana);
+      const tPlain = normalizeJp(f.plain);
+      const bPlain = normalizeJp(verb.basePlain);
+      const bKana = normalizeJp(verb.baseKana);
+      const last = verb.baseKana[verb.baseKana.length - 1];
+
+      // 1. Said dictionary form
+      if (heard === bPlain || heard === bKana) {
+        return `你念到原形「${bPlain}」了，要記得變形！`;
+      }
+      // 2. Te <-> Ta confusion
+      if (formKey === 'te' && (heard === normalizeJp(verb.forms.ta.plain) || heard === normalizeJp(verb.forms.ta.kana) || /[ただ]$/.test(heard))) {
+        return '你念成過去式「た形」了！「て形」結尾是「て／で」。';
+      }
+      if (formKey === 'ta' && (heard === normalizeJp(verb.forms.te.plain) || heard === normalizeJp(verb.forms.te.kana) || /[てで]$/.test(heard))) {
+        return '你念成「て形」了！過去式「た形」結尾是「た／だ」。';
+      }
+      // 3. Nai <-> Tai confusion
+      if (formKey === 'nai' && heard.endsWith('たい')) {
+        return '你念成「〜たい（想做）」了！否定形要念「〜ない」。';
+      }
+      if (formKey === 'tai' && heard.endsWith('ない')) {
+        return '你念成「〜ない（不做）」了！「想做」要念「〜たい」。';
+      }
+      // 4. Stage 2 short-ending traps
+      if (formKey === 'teru' && (heard === normalizeJp(verb.forms.te.plain) || heard === normalizeJp(verb.forms.te.kana))) {
+        return '少了最後的「る」！進行縮約要念「〜てる」。';
+      }
+      if (formKey === 'nakya' && (heard === normalizeJp(verb.forms.nai.plain) || heard === normalizeJp(verb.forms.nai.kana))) {
+        return '這是普通否定「〜ない」，口語「必須」要改成「〜なきゃ」。';
+      }
+      // 5. Specific exceptions
+      if (verb.id === 'iku' && ['te','ta','teru','chau','temiru'].includes(formKey) && /いいて|いいた|いいちゃ/.test(heard)) {
+        return '陷阱！「行く」不是い音便，要變成促音「っ」（行って／行っちゃう）。';
+      }
+      if (verb.id === 'aru' && formKey === 'nai' && heard.includes('あらない')) {
+        return '「ある」的否定是例外，不能說「あらない」，直接說「ない」。';
+      }
+      if (verb.g === 'k') {
+        if (['nai','nakya','kanou'].includes(formKey) && heard.startsWith('き')) {
+          return '「来る」這裡讀音要改成「こ」，不是「き」！';
+        }
+        if (['masu','te','ta','tai','teru','chau','temiru'].includes(formKey) && heard.startsWith('こ')) {
+          return '「来る」這裡讀音要改成「き」，不是「こ」！';
+        }
+      }
+      // 6. Godan -る mistaken as Ichidan (e.g. かえて instead of かえって)
+      if (verb.g === '5' && last === 'る' && ['te','ta','teru','chau','temiru'].includes(formKey) && !heard.includes('っ')) {
+        return `「${bPlain}」是五段動詞（不是一段），不能只去「る」，要加促音「っ」！`;
+      }
+      // 7. Dropped っ or ん
+      if (tKana.includes('っ') && !heard.includes('っ')) {
+        return '少了促音「っ」！要在「っ」的位置停頓一拍再發後面的音。';
+      }
+      if (tKana.includes('ん') && !heard.includes('ん')) {
+        return '少了撥音「ん」！「ん」要發滿一拍的鼻音。';
+      }
+      // 8. Voicing mismatch (んで/んだ vs んて/んた, じゃう vs ちゃう)
+      if (/んで|んだ|いで|いだ|んじゃう|いじゃう/.test(tKana) && /んて|んた|んちゃう/.test(heard)) {
+        return '少了濁音！「む・ぶ・ぬ・ぐ」後面要接濁音（んで／んだ／じゃう）。';
+      }
+      // 9. Long vowel / double い shortened (e.g. きいて vs きて)
+      if (/[いきぎしじちぢにひびぴみり]い/.test(tKana) && heard.length < tKana.length && !/[いきぎしじちぢにひびぴみり]い/.test(heard)) {
+        return `長音太短了！「${f.kana}」這裡的「い」要拉長停滿一拍。`;
+      }
+      // 10. Different form / wrong kanji fallback
+      if (heard !== tPlain && heard !== tKana) {
+        return `聽到的是「${heardRaw}」，和正確變形「${f.plain}」不同：`;
+      }
+      return '';
+    }
+
     function hideFeedback() {
       $('feedback-bar').className = 'feedback-bar';
       $('heard-choices').style.display = 'none';
       $('feedback-pitch').style.display = 'none';
+      $('feedback-rule').style.display = 'none';
     }
 
     function classifyCandidate(transcript, f) {
@@ -1210,7 +1394,7 @@
       return 'wrong';
     }
 
-    function showFeedback({ mode, title, sub, showPitch = false, choices = [] }) {
+    function showFeedback({ mode, title, sub, showPitch = false, choices = [], diag = '', rule = '' }) {
       const f = currentCard.verb.forms[currentCard.formKey];
       const bar = $('feedback-bar');
       bar.className = `feedback-bar show ${mode}`;
@@ -1218,6 +1402,16 @@
       $('feedback-sub').textContent = sub || '';
       $('feedback-sub').style.display = sub ? 'block' : 'none';
       $('feedback-jp').innerHTML = f.ruby;
+
+      const ruleEl = $('feedback-rule');
+      if (diag || rule) {
+        ruleEl.innerHTML =
+          (diag ? `<div class="rule-diag">⚠️ ${diag}</div>` : '') +
+          (rule ? `<div>📌 怎麼變：${rule}</div>` : '');
+        ruleEl.style.display = 'block';
+      } else {
+        ruleEl.style.display = 'none';
+      }
 
       const pitchEl = $('feedback-pitch');
       if (showPitch) {
@@ -1256,14 +1450,16 @@
     }
 
     function judgeSpeech(candidates) {
-      const f = currentCard.verb.forms[currentCard.formKey];
+      const verb = currentCard.verb;
+      const formKey = currentCard.formKey;
+      const f = verb.forms[formKey];
       const unique = [...new Set((candidates || []).map(s => (s || '').trim()).filter(Boolean))];
       const exactHit = unique.find(t => classifyCandidate(t, f) === 'exact');
 
       if (exactHit) {
         if (!currentCard.missed) {
           firstTryCorrect++;
-          weights[currentCard.verb.id] = Math.max(1, Math.round(weights[currentCard.verb.id] * 0.55));
+          weights[verb.id] = Math.max(1, Math.round(weights[verb.id] * 0.55));
         }
         saveWeights();
         showFeedback({ mode: 'ok', title: '答對了！', sub: `你念：${exactHit}` });
@@ -1272,23 +1468,27 @@
 
       const homophoneHits = unique.filter(t => classifyCandidate(t, f) === 'homophone').slice(0, 3);
       if (homophoneHits.length > 0) {
+        const isRaNuki = formKey === 'kanou' && verb.g !== '5' && homophoneHits.some(h => h.endsWith('れる') && !h.endsWith('られる'));
         showFeedback({
           mode: 'warn',
-          title: '請確認同音字',
+          title: isRaNuki ? '請確認口語「ら抜き」' : '請確認同音字',
           sub: '點下面聽系統聽到的音，確認跟標準音一樣再按確認：',
           showPitch: true,
-          choices: homophoneHits
+          choices: homophoneHits,
+          diag: isRaNuki ? '你念的是日常口語「ら抜き」形式（如 食べれる）。' : '',
+          rule: getBaseRule(verb, formKey)
         });
         return;
       }
 
       currentCard.missed = true;
       currentCard.speechFails = (currentCard.speechFails || 0) + 1;
-      weights[currentCard.verb.id] = Math.min(100, Math.round(weights[currentCard.verb.id] * 1.8));
+      weights[verb.id] = Math.min(100, Math.round(weights[verb.id] * 1.8));
       saveWeights();
 
       const similarHits = unique.filter(t => classifyCandidate(t, f) === 'similar').slice(0, 3);
       const displayChoices = similarHits.length > 0 ? similarHits : unique.slice(0, 2);
+      const diag = displayChoices.length > 0 ? diagnoseMistake(verb, formKey, displayChoices[0]) : '';
 
       showFeedback({
         mode: 'ng',
@@ -1297,7 +1497,9 @@
           ? '點下方剛聽到的字可聽差別，再對照高低拍數重念：'
           : '沒有聽清楚，請對照拍數再念一次：',
         showPitch: true,
-        choices: displayChoices
+        choices: displayChoices,
+        diag,
+        rule: getBaseRule(verb, formKey)
       });
     }
 
@@ -1614,7 +1816,13 @@
       currentCard.speechFails = (currentCard.speechFails || 0) + 1;
       weights[currentCard.verb.id] = Math.min(100, Math.round(weights[currentCard.verb.id] * 1.8));
       saveWeights();
-      showFeedback({ mode: 'ng', title: '記起來再念一次！', sub: '', showPitch: true });
+      showFeedback({
+        mode: 'ng',
+        title: '記起來再念一次！',
+        sub: '',
+        showPitch: true,
+        rule: getBaseRule(currentCard.verb, currentCard.formKey)
+      });
     });
 
     $('next-btn').addEventListener('click', () => {
